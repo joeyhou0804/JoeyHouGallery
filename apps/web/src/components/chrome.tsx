@@ -106,7 +106,10 @@ function ChromeInner({ chrome, categories, children }: { chrome: ChromeContent; 
         locale={locale}
         logo={<SiteLogo invert locale={locale} href="/" />}
         note={t(chrome.footer.madeBy)}
-        items={[{ href: 'https://joeyhou.studio/', label: locale === 'zh' ? 'Joey Hou’s Studio · 游戏音乐乐谱' : 'Joey Hou’s Studio · Video game sheet music' }]}
+        items={[
+          { href: 'https://joeyhou.studio/', label: locale === 'zh' ? 'Joey Hou’s Studio · 游戏音乐乐谱' : 'Joey Hou’s Studio · Video game sheet music' },
+          { href: 'https://projectyoshis.com/', label: 'Project Yoshi’s' },
+        ]}
         socials={socials}
         copyright={`© ${new Date().getFullYear()} Joey Hou`}
       />
