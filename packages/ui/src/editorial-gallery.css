@@ -66,7 +66,7 @@
 .jg-editorial-prints > .jg-editorial-print:nth-child(even) {
   transform: rotate(2deg) translateY(16px);
 }
-.jg-editorial-print img {
+.jg-editorial-print :is(img, .jg-loading-image) {
   display: block;
   width: 100%;
   height: clamp(260px, 30vw, 390px);
@@ -95,7 +95,7 @@
   width: 330px;
   transform: none;
 }
-.jg-editorial-gallery-rail .jg-editorial-print img {
+.jg-editorial-gallery-rail .jg-editorial-print :is(img, .jg-loading-image) {
   height: 410px;
 }
 .jg-editorial-gallery-rail .jg-scroll-row {
@@ -137,14 +137,14 @@
   .jg-editorial-prints > .jg-editorial-print:nth-child(even) {
     transform: rotate(1.5deg);
   }
-  .jg-editorial-print img {
+  .jg-editorial-print :is(img, .jg-loading-image) {
     height: 330px;
     max-height: 100vw;
   }
   .jg-editorial-gallery-rail .jg-editorial-print {
     width: 270px;
   }
-  .jg-editorial-gallery-rail .jg-editorial-print img {
+  .jg-editorial-gallery-rail .jg-editorial-print :is(img, .jg-loading-image) {
     height: 350px;
   }
 }
@@ -172,12 +172,12 @@
 .jg-editorial-gallery-stack .jg-editorial-print {
   transform: none;
 }
-.jg-editorial-gallery-stack .jg-editorial-print img {
+.jg-editorial-gallery-stack .jg-editorial-print :is(img, .jg-loading-image) {
   height: auto;
   max-height: 780px;
   object-fit: contain;
 }
-.jg-editorial-gallery-screen .jg-editorial-print img {
+.jg-editorial-gallery-screen .jg-editorial-print :is(img, .jg-loading-image) {
   height: auto;
   aspect-ratio: 16/10;
   object-fit: contain;

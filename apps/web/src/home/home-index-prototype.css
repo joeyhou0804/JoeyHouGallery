@@ -139,7 +139,7 @@
   transition: transform 0.2s;
   min-width: 0;
 }
-.gc-print img {
+.gc-print :is(img, .jg-loading-image) {
   width: 100%;
   height: 205px;
   object-fit: contain;
@@ -297,7 +297,7 @@
   margin-left: 9px;
   flex: 1;
 }
-.gc-browser-preview > img {
+.gc-browser-preview > :is(img, .jg-loading-image) {
   width: 100%;
   height: 180px;
   object-fit: cover;
@@ -486,7 +486,7 @@
 .gc-book-shelf > div + div {
   transform: rotate(5deg) translateY(15px);
 }
-.gc-book-shelf img {
+.gc-book-shelf :is(img, .jg-loading-image) {
   width: 100%;
   height: 245px;
   object-fit: contain;
@@ -512,7 +512,7 @@
   margin-left: -6%;
   transform: rotate(8deg) translateY(22px);
 }
-.gc-poster-wall img {
+.gc-poster-wall :is(img, .jg-loading-image) {
   height: 225px;
   width: 100%;
   object-fit: contain;
@@ -564,12 +564,12 @@
   overflow: hidden;
   border-radius: 6px;
 }
-.gc-film-image img {
+.gc-film-image :is(img, .jg-loading-image) {
   width: 100%;
   height: 130px;
   object-fit: cover;
 }
-.gc-film-strip > div:first-child img {
+.gc-film-strip > div:first-child :is(img, .jg-loading-image) {
   height: 230px;
 }
 .gc-film-image > span {
@@ -632,7 +632,7 @@
 .gc-report-pages > div:nth-child(3) {
   transform: translateY(-10px) rotate(9deg);
 }
-.gc-report-pages img {
+.gc-report-pages :is(img, .jg-loading-image) {
   height: 255px;
   width: 100%;
   object-fit: contain;
@@ -1009,7 +1009,7 @@
   .gc-print:nth-child(even) {
     transform: rotate(2deg);
   }
-  .gc-print img {
+  .gc-print :is(img, .jg-loading-image) {
     height: 210px;
   }
   .gc-project-pair,
@@ -1063,13 +1063,13 @@
     right: -12px;
     bottom: 45px;
   }
-  .gc-film-strip > div:first-child img {
+  .gc-film-strip > div:first-child :is(img, .jg-loading-image) {
     height: 175px;
   }
   .gc-film-caption {
     font-size: 7px;
   }
-  .gc-film-image img {
+  .gc-film-image :is(img, .jg-loading-image) {
     height: 95px;
   }
   .gc-report-pages {
@@ -1079,7 +1079,7 @@
   .gc-report-pages > div {
     width: 55%;
   }
-  .gc-report-pages img {
+  .gc-report-pages :is(img, .jg-loading-image) {
     height: 215px;
   }
   .gc-about {
@@ -1587,8 +1587,8 @@
   .gc-print {
     padding: 6px 5px 8px;
   }
-  .gc-print img,
-  .gc-report-pages img {
+  .gc-print :is(img, .jg-loading-image),
+  .gc-report-pages :is(img, .jg-loading-image) {
     display: block;
     height: auto;
     aspect-ratio: 3 / 4;
@@ -1634,7 +1634,7 @@
     width: calc(100% - 12px);
     margin: 4px auto 12px;
   }
-  .gc-browser-preview > img {
+  .gc-browser-preview > :is(img, .jg-loading-image) {
     display: block;
     height: auto;
     aspect-ratio: 16 / 10;
@@ -1653,8 +1653,8 @@
     padding: 5px 5px 5px 8px;
     border-left-width: 5px;
   }
-  .gc-book-shelf img,
-  .gc-poster-wall img {
+  .gc-book-shelf :is(img, .jg-loading-image),
+  .gc-poster-wall :is(img, .jg-loading-image) {
     display: block;
     height: auto;
     aspect-ratio: 3 / 4;
@@ -1674,7 +1674,7 @@
     min-width: 0;
     padding: 6px;
   }
-  .gc-film-strip .gc-film-image img {
+  .gc-film-strip .gc-film-image :is(img, .jg-loading-image) {
     display: block;
     height: auto;
     aspect-ratio: 16 / 9;

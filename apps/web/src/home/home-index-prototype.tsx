@@ -2,6 +2,7 @@
 
 /** Refined C exploration. Uses the same saved layouts, renderer and editor as admin. */
 import * as React from 'react';
+import { SiteLink } from '@/components/navigation';
 import { useRouter } from 'next/navigation';
 import {
   BlockWord,
@@ -11,6 +12,7 @@ import {
   EDITORIAL_STRIPES,
   ChunkyButton,
   PatternBg,
+  PreviewImage,
   StarSvg,
   TypographyCanvas,
   normalizeWordLayout,
@@ -112,7 +114,7 @@ function CollectionLink({
   const action =
     slug === 'websites' || slug === 'apps' ? copy('Visit', '访问') : copy('Explore', '探索');
   return (
-    <a
+    <SiteLink
       className={`${className} gc-collection-link`}
       href={section.path}
       data-scroll-card
@@ -135,7 +137,7 @@ function CollectionLink({
           <div className={`${className} gc-card-layout`}>{children}</div>
         </div>
       </div>
-    </a>
+    </SiteLink>
   );
 }
 
@@ -163,7 +165,11 @@ function CollectionMenu({ content }: { content: SiteContent }) {
         <div className="gc-art-spread">
           {arts.slice(0, 3).map((src, index) => (
             <div key={src} className={`gc-print gc-print-${index}`}>
-              <img
+              <PreviewImage
+                deferUntilReveal
+                icon="palette"
+                errorLabel={copy('Image unavailable', '图片暂时无法加载')}
+                sizes="(max-width: 760px) 28vw, 280px"
                 src={src}
                 alt={
                   [
@@ -213,7 +219,12 @@ function CollectionMenu({ content }: { content: SiteContent }) {
               <i />
               <span>joeyhou / websites</span>
             </span>
-            <img
+            <PreviewImage
+              deferUntilReveal
+              icon="browser"
+              fit="cover"
+              errorLabel={copy('Image unavailable', '图片暂时无法加载')}
+              sizes="(max-width: 760px) calc(100vw - 80px), 640px"
               src={previews(content, 'websites')[0]}
               alt={copy('Consulting company website', '咨询公司网站')}
               loading="lazy"
@@ -243,7 +254,10 @@ function CollectionMenu({ content }: { content: SiteContent }) {
               .map((src, i) => (
                 <div key={src}>
                   <span className="gc-paper-tape" aria-hidden="true" />
-                  <img
+                  <PreviewImage
+                    deferUntilReveal
+                    icon="poster"
+                    errorLabel={copy('Image unavailable', '图片暂时无法加载')}
                     src={src}
                     alt={copy(`Poster preview ${i + 1}`, `海报预览 ${i + 1}`)}
                     loading="lazy"
@@ -264,7 +278,10 @@ function CollectionMenu({ content }: { content: SiteContent }) {
               .slice(0, 2)
               .map((src, i) => (
                 <div key={src}>
-                  <img
+                  <PreviewImage
+                    deferUntilReveal
+                    icon="book"
+                    errorLabel={copy('Image unavailable', '图片暂时无法加载')}
                     src={src}
                     alt={copy(`Handbook preview ${i + 1}`, `手册预览 ${i + 1}`)}
                     loading="lazy"
@@ -288,7 +305,16 @@ function CollectionMenu({ content }: { content: SiteContent }) {
             .map((src, i) => (
               <div key={src}>
                 <div className="gc-film-image">
-                  <img
+                  <PreviewImage
+                    deferUntilReveal
+                    icon="film"
+                    fit="cover"
+                    errorLabel={copy('Image unavailable', '图片暂时无法加载')}
+                    sizes={
+                      i === 0
+                        ? '(max-width: 760px) calc(100vw - 80px), 640px'
+                        : '(max-width: 760px) 40vw, 320px'
+                    }
                     src={src}
                     alt={copy(`Video preview ${i + 1}`, `视频预览 ${i + 1}`)}
                     loading="lazy"
@@ -317,7 +343,11 @@ function CollectionMenu({ content }: { content: SiteContent }) {
                 <span className="gc-report-tab">
                   {copy('FIELD NOTES', '研究笔记')} / 0{i + 1}
                 </span>
-                <img
+                <PreviewImage
+                  deferUntilReveal
+                  icon="report"
+                  errorLabel={copy('Image unavailable', '图片暂时无法加载')}
+                  sizes="(max-width: 760px) 28vw, 280px"
                   src={src}
                   alt={copy(`Report preview ${i + 1}`, `报告预览 ${i + 1}`)}
                   loading="lazy"
@@ -475,7 +505,7 @@ export function VariantC({ content }: { content: SiteContent }) {
                 .map((s) => {
                   const palette = collectionPalette(s.slug, s.palette);
                   return (
-                    <a
+                    <SiteLink
                       key={s.slug}
                       href={s.path}
                       className="gc-custom-category gc-collection-link"
@@ -506,7 +536,7 @@ export function VariantC({ content }: { content: SiteContent }) {
                           </div>
                         </div>
                       </div>
-                    </a>
+                    </SiteLink>
                   );
                 })}
             </div>

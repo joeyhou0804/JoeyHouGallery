@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { ArrowSvg, PlusSvg } from "./icons";
+import { LoadingImage } from "./loading-image";
 import { SiteLightbox } from "./lightbox";
 import type { EditorialImage } from "./editorial-gallery";
 
@@ -250,7 +251,10 @@ export function DocumentReader({
                 else go(index);
               }}
             >
-              <img
+              <LoadingImage
+                icon="book"
+                enabled={visible}
+                errorLabel={copy("Image unavailable", "图片暂时无法加载")}
                 src={image.src}
                 alt={image.alt}
                 loading={visible ? "eager" : "lazy"}

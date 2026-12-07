@@ -39,6 +39,7 @@ export function SectionContentPrototype({ section }: { section: SectionContent }
         ? 'art'
         : 'document';
   const labels = {
+    unavailable: copy('Image unavailable', '图片暂时无法加载'),
     open: format === 'art' ? copy('View artwork', '查看画作') : copy('View image', '查看大图'),
     page: format === 'screen' ? copy('Preview', '预览') : copy('Page', '页'),
     browse: copy(

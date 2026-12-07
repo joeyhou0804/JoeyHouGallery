@@ -42,7 +42,7 @@
     opacity 0.28s;
   touch-action: pan-y pinch-zoom;
 }
-.jg-paper-card img {
+.jg-paper-card :is(img, .jg-loading-image) {
   width: 100%;
   height: 100%;
   object-fit: contain;

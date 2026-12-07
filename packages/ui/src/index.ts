@@ -34,3 +34,7 @@ export * from './editorial-gallery'
 export * from './document-reader'
 
 export * from './use-centered-reveal'
+
+export * from './preview-image'
+
+export * from './loading-image'

@@ -5,9 +5,10 @@
    switches the whole site; the footer links back to the website directory. */
 
 import * as React from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { collectionPalette, SiteFooter, SiteLogo, SiteNav, type NavItem } from '@joey/ui';
 import { SECTIONS, type ChromeContent, type SectionMeta, type SectionSlug, type Locale } from '@joey/content';
+import { NavigationProvider, useSiteNavigation } from '@/components/navigation';
 import { LanguageProvider, useLocale } from '@/i18n';
 
 /* ---------- inner chrome (needs the provider above it) ---------- */
@@ -15,7 +16,7 @@ import { LanguageProvider, useLocale } from '@/i18n';
 function ChromeInner({ chrome, categories, children }: { chrome: ChromeContent; categories: SectionMeta[]; children: React.ReactNode }) {
   const { locale, setLocale, t } = useLocale();
   const pathname = usePathname();
-  const router = useRouter();
+  const navigate = useSiteNavigation();
 
   const navItems: NavItem[] = [
     { href: '/', label: t(chrome.nav.home), active: pathname === '/', color: '#FFDB16', ink: '#FFFFFF' },
@@ -32,7 +33,7 @@ function ChromeInner({ chrome, categories, children }: { chrome: ChromeContent; 
   return (
     <>
       <SiteNav
-        onNavigate={(href) => router.push(href)}
+        onNavigate={navigate}
         items={navItems}
         locale={locale}
         onLocaleChange={setLocale}
@@ -62,7 +63,9 @@ export function SiteChrome({
 }) {
   return (
     <LanguageProvider initialLocale={initialLocale}>
-      <ChromeInner chrome={chrome} categories={categories}>{children}</ChromeInner>
+      <NavigationProvider>
+        <ChromeInner chrome={chrome} categories={categories}>{children}</ChromeInner>
+      </NavigationProvider>
     </LanguageProvider>
   );
 }

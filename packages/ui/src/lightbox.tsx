@@ -5,10 +5,10 @@
    buttons, ← → arrow keys, counter chip. */
 
 import * as React from 'react'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { C } from './tokens'
-import { DrawLoader } from './loader'
+import { LoadingImage } from './loading-image'
 
 export type LightboxImage = string | { src: string; alt?: string }
 
@@ -25,29 +25,14 @@ export interface SiteLightboxProps {
 }
 
 function LightboxPhoto({ src, alt, index }: { src: string; alt: string; index: number }) {
-  const [loaded, setLoaded] = useState(false)
   return (
-    <div style={{ position: 'relative', minHeight: loaded ? undefined : 220 }}>
-      {!loaded && (
-        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }} aria-hidden="true">
-          <DrawLoader icon={index % 2 === 0 ? 'frame' : 'palette'} size={40} />
-        </div>
-      )}
-      <img
-        src={src}
-        alt={alt}
-        onLoad={() => setLoaded(true)}
-        style={{
-          display: 'block',
-          margin: '0 auto',
-          maxHeight: 'min(72vh, 640px)',
-          maxWidth: '100%',
-          objectFit: 'contain',
-          opacity: loaded ? 1 : 0,
-          transition: 'opacity 0.3s ease-out',
-        }}
-      />
-    </div>
+    <LoadingImage
+      src={src}
+      alt={alt}
+      icon={index % 2 === 0 ? 'frame' : 'palette'}
+      loading="eager"
+      style={{ height: 'min(72vh, 640px)', aspectRatio: 'auto', width: '100%' }}
+    />
   )
 }
 

@@ -87,36 +87,33 @@ afterEach(() => {
 });
 
 describe('mobile swipe scheduling', () => {
-  it('keeps the layout steady throughout scrolling, then reveals the centered card', () => {
+  it('reveals the new centered card on the next frame during continuous scrolling', () => {
     render(<Collection />);
-    advance(200);
+    advance(32);
     expect(active()).toBe('1');
     tops = [-174, -40, 94];
-    for (let i = 0; i < 8; i++) {
-      scroll();
-      advance(50);
-      expect(active()).toBe('1');
-    }
-    advance(200);
+    scroll();
+    advance(16);
     expect(active()).toBe('2');
+    tops = [90, 224, 358];
+    scroll();
+    advance(16);
+    expect(active()).toBe('1');
   });
 
-  it('waits through finger holds and momentum after release', () => {
+  it('updates while the finger is still touching the screen and during momentum', () => {
     render(<Collection />);
-    advance(200);
+    advance(32);
     touch('touchstart', 1);
     tops = [-174, -40, 94];
     scroll();
-    advance(500);
-    expect(active()).toBe('1');
-    touch('touchend', 0);
-    for (let i = 0; i < 4; i++) {
-      advance(50);
-      scroll();
-      expect(active()).toBe('1');
-    }
-    advance(200);
+    advance(16);
     expect(active()).toBe('2');
+    touch('touchend', 0);
+    tops = [90, 224, 358];
+    scroll();
+    advance(16);
+    expect(active()).toBe('1');
   });
 
   it('does not rewrite visibility attributes when the selection has not changed', () => {

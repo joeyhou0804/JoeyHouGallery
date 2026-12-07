@@ -6,9 +6,40 @@
 import * as React from 'react'
 import { C, cx } from './tokens'
 
-export type DrawLoaderIcon = 'star' | 'palette' | 'frame' | 'controller' | 'pencil' | 'camera' | 'sparkle' | 'play'
+export type DrawLoaderIcon = 'star' | 'palette' | 'frame' | 'controller' | 'pencil' | 'camera' | 'sparkle' | 'play' | 'book' | 'browser' | 'poster' | 'film' | 'report'
 
 const DRAW_ICONS: Record<DrawLoaderIcon, { strokeWidth: number; paths: string[] }> = {
+  book: {
+    strokeWidth: 2.2,
+    paths: [
+      'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14',
+      'M6 8h3M6 11h3M15 8h3M15 11h3',
+    ],
+  },
+  browser: {
+    strokeWidth: 2.2,
+    paths: [
+      'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z',
+      'M3 9h18M6 6.5h.01M9 6.5h.01',
+      'M9 12l-3 2.5L9 17M15 12l3 2.5-3 2.5',
+    ],
+  },
+  poster: {
+    strokeWidth: 2.2,
+    paths: ['M5 3h14v18H5z', 'M8 6h8M8 9h5', 'M8 17l3-4 2 2 2-2 2 4'],
+  },
+  film: {
+    strokeWidth: 2.2,
+    paths: [
+      'M3 7h18v14H3zM3 7V3h18v4',
+      'M7 3l-3 4M13 3l-3 4M19 3l-3 4',
+      'M10 11l5 3-5 3z',
+    ],
+  },
+  report: {
+    strokeWidth: 2.2,
+    paths: ['M5 3h10l4 4v14H5zM15 3v5h4', 'M8 16v-3M12 16v-5M16 16v-2M8 19h8'],
+  },
   star: { strokeWidth: 2.6, paths: ['M12 3.6l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8z'] },
   palette: {
     strokeWidth: 2.4,
@@ -58,6 +89,7 @@ export function DrawLoader({ icon = 'star', tone = 'dark', size = 44, className,
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
+      data-loading-icon={icon}
       className={className}
       style={{ color: tone === 'light' ? '#FFFFFF' : C.brown, ...style }}
     >

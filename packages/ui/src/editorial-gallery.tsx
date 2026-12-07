@@ -4,6 +4,8 @@ import * as React from "react";
 import { PlusSvg } from "./icons";
 import { BtnArrow } from "./buttons";
 import { ScrollStrip } from "./carousel";
+import { LoadingImage } from "./loading-image";
+import { DrawLoader } from "./loader";
 import { SiteLightbox } from "./lightbox";
 
 /** Open, tilted two-line headings follow the Journal's section hierarchy. */
@@ -59,7 +61,7 @@ export function EditorialGallery({
   label: string;
   mode?: "prints" | "rail" | "stack";
   format?: "art" | "screen" | "document";
-  labels: { open: string; page: string; browse: string };
+  labels: { open: string; page: string; browse: string; unavailable?: string };
 }) {
   const [open, setOpen] = React.useState<number | null>(null);
   if (!images.length) return null;
@@ -71,7 +73,20 @@ export function EditorialGallery({
       onClick={() => setOpen(i)}
       aria-label={`${labels.open}: ${image.alt}`}
     >
-      <img src={image.src} alt={image.alt} loading="lazy" draggable={false} />
+      <LoadingImage
+        src={image.src}
+        alt={image.alt}
+        icon={
+          format === "screen"
+            ? "browser"
+            : format === "document"
+              ? "poster"
+              : "palette"
+        }
+        errorLabel={labels.unavailable}
+        loading="lazy"
+        draggable={false}
+      />
       <span className="jg-editorial-caption">
         <span>
           {image.caption ||
@@ -95,7 +110,9 @@ export function EditorialGallery({
           <p className="jg-editorial-hint">
             {labels.browse.split(" · ").map((instruction, index) => (
               <React.Fragment key={index}>
-                {index > 0 && <span className="jg-editorial-hint-separator"> · </span>}
+                {index > 0 && (
+                  <span className="jg-editorial-hint-separator"> · </span>
+                )}
                 <span className="jg-editorial-hint-line">{instruction}</span>
               </React.Fragment>
             ))}
@@ -136,16 +153,28 @@ export function EditorialVideoCard({
   body?: string;
   links?: Array<{ href: string; label: string }>;
 }) {
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  const [readyId, setReadyId] = React.useState<string | null>(null);
+  const ready = readyId === videoId;
   return (
     <article className="jg-editorial-video">
-      <div className="jg-editorial-video-frame">
-        <iframe
-          src={`https://www.youtube.com/embed/${videoId}`}
-          title={title}
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
+      <div className="jg-editorial-video-frame" aria-busy={!ready}>
+        {!ready && (
+          <div className="jg-media-placeholder" aria-hidden="true">
+            <DrawLoader icon="film" size={44} />
+          </div>
+        )}
+        {mounted && (
+          <iframe
+            src={`https://www.youtube.com/embed/${videoId}`}
+            title={title}
+            onLoad={() => setReadyId(videoId)}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        )}
       </div>
       <div className="jg-editorial-video-copy">
         <h3>{title}</h3>

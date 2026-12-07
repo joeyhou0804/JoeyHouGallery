@@ -1,0 +1,101 @@
+.jg-loading-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: white;
+}
+.jg-loading-image > img {
+  transition: opacity 160ms ease-out;
+}
+.jg-media-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--collection-ink, var(--editorial-ink, #432f2f));
+  background: repeating-linear-gradient(135deg, #fff 0 10px, #e4f4fc 10px 20px);
+  pointer-events: none;
+}
+.jg-media-placeholder > svg {
+  color: inherit !important;
+  max-width: 50%;
+}
+.jg-loading-image .jg-media-placeholder > span {
+  font: 600 12px var(--jg-font-body);
+  text-align: center;
+  padding: 8px;
+}
+.jg-loading-image[data-state="error"] .jg-draw-path {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+[data-scroll-reveal]
+  [data-scroll-card]:not([data-expanded="true"])
+  .jg-draw-path {
+  animation-play-state: paused;
+}
+.jg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.jg-route-loading {
+  min-height: 60svh;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(135deg, #fff 0 10px, #e4f4fc 10px 20px);
+}
+.jg-route-loading > div {
+  width: min(400px, calc(100% - 48px));
+  padding: 40px;
+  border: 2px solid #185a91;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 6px 0 #185a91;
+}
+.jg-editorial-video-frame {
+  position: relative;
+}
+.jg-editorial-video-frame iframe {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jg-loading-image > img {
+    transition: none;
+  }
+}
+
+.jg-navigation-loading {
+  position: fixed;
+  z-index: 100;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 14px 22px;
+  color: #432f2f;
+  background: white;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #432f2f;
+  font: 600 14px var(--jg-font-body);
+  pointer-events: none;
+}
+
+.jg-editorial-video-frame > .jg-media-placeholder {
+  z-index: 2;
+}
