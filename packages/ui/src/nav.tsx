@@ -170,9 +170,9 @@ export function SiteNav({
             aria-current={link.active ? "page" : undefined}
             style={{
               borderTop: i === 0 ? "none" : `1px solid ${C.offwhite}`,
-              color: link.active ? (link.ink ?? C.paper) : C.brown,
-              background: link.active ? (link.color ?? C.red) : undefined,
-            }}
+              '--nav-color': link.color ?? C.red,
+              '--nav-ink': link.ink ?? C.paper,
+            } as React.CSSProperties}
           >
             {link.label}
             <ArrowSvg size={15} strokeWidth={3} />

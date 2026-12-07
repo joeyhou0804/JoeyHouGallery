@@ -567,8 +567,8 @@
   transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
 .jg-nav-link:hover {
-  background: var(--jg-red);
-  color: #ffffff;
+  background: var(--nav-color, var(--jg-red));
+  color: var(--nav-ink, #ffffff);
 }
 .jg-nav-link-active,
 .jg-nav-link-active:hover {
@@ -640,6 +640,15 @@
   font-family: var(--jg-font-display), var(--jg-font-body), sans-serif;
   font-weight: 700;
   font-size: 17px;
+}
+.jg-nav-panel-link {
+  color: var(--jg-brown);
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+.jg-nav-panel-link:hover,
+.jg-nav-panel-link[aria-current="page"] {
+  background: var(--nav-color, var(--jg-red));
+  color: var(--nav-ink, #ffffff);
 }
 @media (max-width: 767px) {
   .jg-nav-desktop { display: none; }

@@ -61,13 +61,13 @@ function ChromeInner({ chrome, categories, children }: { chrome: ChromeContent; 
   const router = useRouter();
 
   const navItems: NavItem[] = [
-    { href: '/', label: t(chrome.nav.home), active: pathname === '/', color: '#FFDB16', ink: '#432F2F' },
+    { href: '/', label: t(chrome.nav.home), active: pathname === '/', color: '#FFDB16', ink: '#FFFFFF' },
     ...categories.map((s) => ({
       href: s.path,
       label: t(chrome.nav.sections[s.slug as SectionSlug] ?? s.title),
       active: pathname === s.path,
       color: collectionPalette(s.slug, s.palette).bottom,
-      ink: '#2B1818',
+      ink: '#FFFFFF',
     })),
   ];
 
