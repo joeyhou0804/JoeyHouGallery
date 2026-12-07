@@ -186,14 +186,11 @@ export function SiteNav({
 /* ---------- SiteFooter ---------- */
 
 export interface SiteFooterProps {
-  items?: NavItem[];
   locale?: NavLocale;
   /* Logo slot (defaults to an inverted lg SiteLogo) */
   logo?: React.ReactNode;
   /* Credits on the right side of the footer */
   note?: React.ReactNode;
-  /* Social links beneath the brand */
-  socials?: React.ReactNode;
   /* Copyright line slot */
   copyright?: React.ReactNode;
   className?: string;
@@ -201,11 +198,9 @@ export interface SiteFooterProps {
 }
 
 export function SiteFooter({
-  items = [],
   locale = "en",
   logo,
   note,
-  socials,
   copyright,
   className,
   style,
@@ -226,16 +221,11 @@ export function SiteFooter({
       <div className="jg-footer-inner">
         <div className="jg-footer-brand">
           {logo ?? <SiteLogo invert locale={locale} />}
-          {socials && <div className="jg-footer-socials">{socials}</div>}
-          {items.length > 0 && (
-            <nav aria-label="Footer" className="jg-footer-nav">
-              {items.map((link) => (
-                <a key={link.href} href={link.href} className="jg-footer-link">
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-          )}
+          <a className="joey-home-button" href="https://joeyhou.org/">
+            <img src="/joey-profile.png" alt="" width="18" height="18" loading="lazy" />
+            <span>All my websites</span>
+            <span className="joey-home-arrow" aria-hidden="true">←</span>
+          </a>
         </div>
         <div className="jg-footer-credits">
           <div>
