@@ -43,6 +43,10 @@
   margin: auto;
   padding: 80px 38px 72px;
 }
+/* Leave breathing room above the footer's raised, jagged edge. */
+.gallery-project:last-child .gallery-project-inner {
+  padding-bottom: clamp(120px, 14vw, 176px);
+}
 .gallery-project-links {
   display: flex;
   justify-content: flex-start;

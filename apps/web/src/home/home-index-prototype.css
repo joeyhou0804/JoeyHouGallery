@@ -1331,6 +1331,7 @@
 /* One instance per character; phase offsets prevent synchronized entrances. */
 .gc-about {
   align-items: center;
+  padding-bottom: clamp(120px, 14vw, 176px);
 }
 .gc-about > .gc-outro-cloud {
   position: relative;
