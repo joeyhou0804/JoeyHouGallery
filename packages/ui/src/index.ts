@@ -32,3 +32,5 @@ export * from './typography-canvas'
 export * from './editorial-gallery'
 
 export * from './document-reader'
+
+export * from './use-centered-reveal'

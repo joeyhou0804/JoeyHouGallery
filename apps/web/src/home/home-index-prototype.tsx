@@ -4,7 +4,6 @@
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  ArrowSvg,
   BlockWord,
   C,
   COLLECTION_PALETTES,
@@ -16,6 +15,7 @@ import {
   TypographyCanvas,
   normalizeWordLayout,
   lighten,
+  useCenteredReveal,
   type PatternVariant,
   type WordLayoutInput,
 } from '@joey/ui';
@@ -115,6 +115,7 @@ function CollectionLink({
     <a
       className={`${className} gc-collection-link`}
       href={section.path}
+      data-scroll-card
       style={
         {
           '--collection-top': palette.top,
@@ -124,11 +125,16 @@ function CollectionLink({
       }
       aria-label={`${action} ${t(section.title)}`}
     >
-      {children}
-      <span className="gc-section-action" aria-hidden="true">
-        {action}
-        <ArrowSvg size={18} strokeWidth={3} />
-      </span>
+      <FrontendPattern variant="portfolio" color="#fff" opacity={0.22} />
+      <div className="gc-compact-heading">
+        <h3>{t(section.title)}</h3>
+        <img src={section.character} alt="" loading="lazy" />
+      </div>
+      <div className="gc-collection-details" data-scroll-details>
+        <div className="gc-collection-details-inner">
+          <div className={`${className} gc-card-layout`}>{children}</div>
+        </div>
+      </div>
     </a>
   );
 }
@@ -140,7 +146,6 @@ function CollectionMenu({ content }: { content: SiteContent }) {
   return (
     <div className="gc-menu">
       <CollectionLink slug="arts" className="gc-art-feature gc-pattern">
-        <FrontendPattern variant="portfolio" color="#fff" opacity={0.22} />
         <div className="gc-art-intro">
           <h3>
             {copy('Arts', '画作')}
@@ -179,7 +184,6 @@ function CollectionMenu({ content }: { content: SiteContent }) {
 
       <div className="gc-project-pair">
         <CollectionLink slug="apps" className="gc-app-feature gc-pattern">
-          <FrontendPattern variant="portfolio" color="#fff" opacity={0.22} />
           <div className="gc-project-title">
             <h3>{copy('Apps', '程序')}</h3>
           </div>
@@ -192,7 +196,6 @@ function CollectionMenu({ content }: { content: SiteContent }) {
           <p>{t(SECTIONS.find((item) => item.slug === 'apps')!.blurb)}</p>
         </CollectionLink>
         <CollectionLink slug="websites" className="gc-web-feature gc-pattern">
-          <FrontendPattern variant="portfolio" color="#fff" opacity={0.22} />
           <div className="gc-project-title">
             <h3>{copy('Websites', '网站')}</h3>
           </div>
@@ -220,29 +223,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
       </div>
 
       <div className="gc-extra-pair">
-        <CollectionLink slug="handbooks" className="gc-large-feature gc-handbooks gc-pattern">
-          <FrontendPattern variant="portfolio" color="#fff" opacity={0.22} />
-          <div className="gc-feature-heading">
-            <h3>{copy('Handbooks', '手册')}</h3>
-            <img src="/titles/character_handbook.png" alt="" loading="lazy" />
-          </div>
-          <div className="gc-book-shelf">
-            {previews(content, 'handbooks')
-              .slice(0, 2)
-              .map((src, i) => (
-                <div key={src}>
-                  <img
-                    src={src}
-                    alt={copy(`Handbook preview ${i + 1}`, `手册预览 ${i + 1}`)}
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-          </div>
-          <p>{t(SECTIONS.find((item) => item.slug === 'handbooks')!.blurb)}</p>
-        </CollectionLink>
         <CollectionLink slug="posters" className="gc-large-feature gc-posters gc-pattern">
-          <FrontendPattern variant="portfolio" color="#fff" opacity={0.22} />
           <div className="gc-feature-heading">
             <h3>{copy('Posters', '海报')}</h3>
             <img src="/titles/character_poster.png" alt="" loading="lazy" />
@@ -263,9 +244,28 @@ function CollectionMenu({ content }: { content: SiteContent }) {
           </div>
           <p>{t(SECTIONS.find((item) => item.slug === 'posters')!.blurb)}</p>
         </CollectionLink>
+        <CollectionLink slug="handbooks" className="gc-large-feature gc-handbooks gc-pattern">
+          <div className="gc-feature-heading">
+            <h3>{copy('Handbooks', '手册')}</h3>
+            <img src="/titles/character_handbook.png" alt="" loading="lazy" />
+          </div>
+          <div className="gc-book-shelf">
+            {previews(content, 'handbooks')
+              .slice(0, 2)
+              .map((src, i) => (
+                <div key={src}>
+                  <img
+                    src={src}
+                    alt={copy(`Handbook preview ${i + 1}`, `手册预览 ${i + 1}`)}
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+          </div>
+          <p>{t(SECTIONS.find((item) => item.slug === 'handbooks')!.blurb)}</p>
+        </CollectionLink>
       </div>
       <CollectionLink slug="videos" className="gc-large-feature gc-videos gc-pattern">
-        <FrontendPattern variant="portfolio" color="#fff" opacity={0.22} />
         <div className="gc-video-intro">
           <h3>{copy('Videos', '视频')}</h3>
           <p>{t(SECTIONS.find((item) => item.slug === 'videos')!.blurb)}</p>
@@ -282,10 +282,9 @@ function CollectionMenu({ content }: { content: SiteContent }) {
                     alt={copy(`Video preview ${i + 1}`, `视频预览 ${i + 1}`)}
                     loading="lazy"
                   />
-                  <span aria-hidden="true">▷</span>
                 </div>
                 <span className="gc-film-caption">
-                  {copy('PLAY SOMETHING GOOD', '看点有趣的')}
+                  {copy('MOTION & STORIES', '影像与故事')}
                   <b>0{i + 1}</b>
                 </span>
               </div>
@@ -293,7 +292,6 @@ function CollectionMenu({ content }: { content: SiteContent }) {
         </div>
       </CollectionLink>
       <CollectionLink slug="reports" className="gc-large-feature gc-reports gc-pattern">
-        <FrontendPattern variant="portfolio" color="#fff" opacity={0.22} />
         <div className="gc-report-intro">
           <h3>{copy('Reports', '报告')}</h3>
           <p>{t(SECTIONS.find((item) => item.slug === 'reports')!.blurb)}</p>
@@ -383,6 +381,7 @@ function LetterLab({
 
 export function VariantC({ content }: { content: SiteContent }) {
   const copy = useCopy();
+  const collectionsRef = useCenteredReveal();
   const initial = React.useMemo(
     () => ({
       GALLERY: normalizeWordLayout('GALLERY', content.home.wordLayout),
@@ -438,9 +437,7 @@ export function VariantC({ content }: { content: SiteContent }) {
         <div className="gp-container">
           <div className="gc-index-heading">
             <div>
-              <p className="gp-eyebrow">
-                {copy('THE COMPLETE INDEX', '完整作品索引')}
-              </p>
+              <p className="gp-eyebrow">{copy('THE COMPLETE INDEX', '完整作品索引')}</p>
               <h2>
                 {copy('Where shall', '从哪里')}
                 <br />
@@ -457,17 +454,49 @@ export function VariantC({ content }: { content: SiteContent }) {
               ↘
             </span>
           </div>
-          <CollectionMenu content={content} />
-          <div className="gc-menu gc-custom-menu">
-            {content.categories?.filter((s) => !SECTIONS.some((builtIn) => builtIn.slug === s.slug)).map((s) => {
-              const palette = collectionPalette(s.slug, s.palette);
-              return <a key={s.slug} href={s.path} className="gc-custom-category gc-collection-link" style={{ '--collection-top': palette.top, '--collection-bottom': palette.bottom, '--collection-ink': palette.ink } as React.CSSProperties}>
-                <FrontendPattern variant="portfolio" color="#fff" opacity={0.2} />
-                <div><p className="gp-eyebrow">{s.word}</p><h3>{copy(s.title.en, s.title.zh)}</h3><p>{copy(s.blurb.en, s.blurb.zh)}</p></div>
-                <img src={s.character} alt="" loading="lazy" />
-                <span className="gc-section-action">{copy('Explore', '探索')}<ArrowSvg size={18} strokeWidth={3} /></span>
-              </a>;
-            })}
+          <div ref={collectionsRef} className="gc-collections">
+            <CollectionMenu content={content} />
+            <div className="gc-menu gc-custom-menu">
+              {content.categories
+                ?.filter((s) => !SECTIONS.some((builtIn) => builtIn.slug === s.slug))
+                .map((s) => {
+                  const palette = collectionPalette(s.slug, s.palette);
+                  return (
+                    <a
+                      key={s.slug}
+                      href={s.path}
+                      className="gc-custom-category gc-collection-link"
+                      data-scroll-card
+                      aria-label={`${copy('Explore', '探索')} ${copy(s.title.en, s.title.zh)}`}
+                      style={
+                        {
+                          '--collection-top': palette.top,
+                          '--collection-bottom': palette.bottom,
+                          '--collection-ink': palette.ink,
+                        } as React.CSSProperties
+                      }
+                    >
+                      <FrontendPattern variant="portfolio" color="#fff" opacity={0.2} />
+                      <div className="gc-compact-heading">
+                        <h3>{copy(s.title.en, s.title.zh)}</h3>
+                        <img src={s.character} alt="" loading="lazy" />
+                      </div>
+                      <div className="gc-collection-details" data-scroll-details>
+                        <div className="gc-collection-details-inner">
+                          <div className="gc-custom-category gc-card-layout">
+                            <div>
+                              <p className="gp-eyebrow">{s.word}</p>
+                              <h3>{copy(s.title.en, s.title.zh)}</h3>
+                              <p>{copy(s.blurb.en, s.blurb.zh)}</p>
+                            </div>
+                            <img src={s.character} alt="" loading="lazy" />
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                  );
+                })}
+            </div>
           </div>
         </div>
       </section>
