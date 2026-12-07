@@ -1,9 +1,3 @@
-@font-face {
-  font-family: 'Gallery Prototype Fredoka';
-  src: url('/fonts/prototype-fredoka.ttf') format('truetype');
-  font-weight: 300 700;
-  font-display: swap;
-}
 .gallery-section-page {
   --jg-editorial-font: 'Gallery Prototype Fredoka', var(--jg-font-zh-display), sans-serif;
   --jg-font-display: var(--jg-editorial-font);
