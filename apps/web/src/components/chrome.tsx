@@ -6,7 +6,7 @@
 
 import * as React from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { SiteFooter, SiteLogo, SiteNav, type NavItem } from '@joey/ui';
+import { collectionPalette, SiteFooter, SiteLogo, SiteNav, type NavItem } from '@joey/ui';
 import { SECTIONS, type ChromeContent, type SectionMeta, type SectionSlug, type Locale, type SocialLink } from '@joey/content';
 import { LanguageProvider, useLocale } from '@/i18n';
 
@@ -61,11 +61,13 @@ function ChromeInner({ chrome, categories, children }: { chrome: ChromeContent; 
   const router = useRouter();
 
   const navItems: NavItem[] = [
-    { href: '/', label: t(chrome.nav.home), active: pathname === '/' },
+    { href: '/', label: t(chrome.nav.home), active: pathname === '/', color: '#FFDB16', ink: '#432F2F' },
     ...categories.map((s) => ({
       href: s.path,
       label: t(chrome.nav.sections[s.slug as SectionSlug] ?? s.title),
       active: pathname === s.path,
+      color: collectionPalette(s.slug, s.palette).bottom,
+      ink: '#2B1818',
     })),
   ];
 

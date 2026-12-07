@@ -16,6 +16,8 @@ export interface NavItem {
   href: string;
   label: string;
   active?: boolean;
+  color?: string;
+  ink?: string;
 }
 
 export interface SiteNavProps {
@@ -107,6 +109,7 @@ export function SiteNav({
               href={link.href}
               className={cx("jg-nav-link", link.active && "jg-nav-link-active")}
               aria-current={link.active ? "page" : undefined}
+              style={{ '--nav-color': link.color ?? C.red, '--nav-ink': link.ink ?? C.paper } as React.CSSProperties}
             >
               {link.label}
             </a>
@@ -164,9 +167,11 @@ export function SiteNav({
             tabIndex={menuOpen ? 0 : -1}
             onClick={() => setMenuOpen(false)}
             className="jg-nav-panel-link"
+            aria-current={link.active ? "page" : undefined}
             style={{
               borderTop: i === 0 ? "none" : `1px solid ${C.offwhite}`,
-              color: link.active ? C.red : C.brown,
+              color: link.active ? (link.ink ?? C.paper) : C.brown,
+              background: link.active ? (link.color ?? C.red) : undefined,
             }}
           >
             {link.label}

@@ -572,8 +572,8 @@
 }
 .jg-nav-link-active,
 .jg-nav-link-active:hover {
-  background: var(--jg-red);
-  color: #ffffff;
+  background: var(--nav-color, var(--jg-red));
+  color: var(--nav-ink, #ffffff);
 }
 .jg-nav-lang {
   margin-left: 12px;

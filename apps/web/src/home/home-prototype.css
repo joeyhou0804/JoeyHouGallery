@@ -1043,10 +1043,6 @@ body:has(.gallery-prototype) > footer,
 .gallery-prototype {
   --jg-font-display: var(--jg-font-journal-display), var(--jg-font-zh-display), sans-serif;
 }
-body:has(.gallery-prototype) .jg-nav-link-active {
-  background: #e2f5fa;
-  color: #432f2f;
-}
 .gallery-prototype .jg-btn {
   text-transform: none !important;
   letter-spacing: 0 !important;
