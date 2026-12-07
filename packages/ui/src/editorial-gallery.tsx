@@ -92,7 +92,14 @@ export function EditorialGallery({
           <ScrollStrip trackColor="#FFFFFF" ariaLabel={label}>
             {prints}
           </ScrollStrip>
-          <p className="jg-editorial-hint">{labels.browse}</p>
+          <p className="jg-editorial-hint">
+            {labels.browse.split(" · ").map((instruction, index) => (
+              <React.Fragment key={index}>
+                {index > 0 && <span className="jg-editorial-hint-separator"> · </span>}
+                <span className="jg-editorial-hint-line">{instruction}</span>
+              </React.Fragment>
+            ))}
+          </p>
         </>
       ) : (
         <div className="jg-editorial-prints">{prints}</div>

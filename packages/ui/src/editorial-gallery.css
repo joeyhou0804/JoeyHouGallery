@@ -110,6 +110,16 @@
   font-weight: 600;
 }
 @media (max-width: 760px) {
+  .jg-editorial-hint {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .jg-editorial-hint-line {
+    display: block;
+  }
+  .jg-editorial-hint-separator {
+    display: none;
+  }
   .jg-editorial-heading {
     margin-bottom: 36px;
   }
