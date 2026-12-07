@@ -20,7 +20,7 @@ export function emptyBlock(type: PageBlock['type']): PageBlock {
 }
 
 const TYPE_TONES = { intro: 'blue', gallery: 'green', videos: 'red' } as const;
-const TYPE_LABELS = { intro: 'Intro', gallery: 'Gallery', videos: 'Videos' } as const;
+const TYPE_LABELS = { intro: 'Text section', gallery: 'Images / pages', videos: 'Videos' } as const;
 
 function AccentField({ value, onChange }: { value: Hue | undefined; onChange: (v: Hue | undefined) => void }) {
   return (
@@ -72,6 +72,12 @@ function OptionalLocalizedField({
 function IntroEditor({ block, onChange }: { block: IntroBlock; onChange: (b: IntroBlock) => void }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <Field label="Section level" hint="Main projects start on stripes. Subsections continue the project on a colored background.">
+        <Select value={block.role ?? (block.id.startsWith('admission-pedia-') ? 'subsection' : 'project')} onChange={(e) => onChange({ ...block, role: e.target.value as 'project' | 'subsection' })}>
+          <option value="project">Main project</option>
+          <option value="subsection">Subsection</option>
+        </Select>
+      </Field>
       <LocalizedField label="Title" value={block.title} onChange={(title) => onChange({ ...block, title })} />
       <div className="adm-two-col">
         <TimeField value={block.time} onChange={(time) => onChange({ ...block, time })} />

@@ -1,5 +1,5 @@
 .gallery-section-page {
-  --jg-editorial-font: 'Gallery Prototype Fredoka', var(--jg-font-zh-display), sans-serif;
+  --jg-editorial-font: var(--jg-font-journal-display), var(--jg-font-zh-display), sans-serif;
   --jg-font-display: var(--jg-editorial-font);
   --section-stripes: repeating-linear-gradient(
     135deg,

@@ -20,6 +20,7 @@ export interface NavItem {
 
 export interface SiteNavProps {
   items: NavItem[];
+  onNavigate?: (href: string) => void;
   locale?: NavLocale;
   onLocaleChange?: (locale: NavLocale) => void;
   /* Logo slot (defaults to SiteLogo) */
@@ -30,6 +31,7 @@ export interface SiteNavProps {
 
 export function SiteNav({
   items,
+  onNavigate,
   locale = "en",
   onLocaleChange,
   logo,
@@ -72,7 +74,16 @@ export function SiteNav({
   return (
     <header
       ref={headerRef}
-      className={cx("jg-nav", scrolled && "jg-nav-scrolled", className)}
+      onClick={(event) => {
+        if (!onNavigate || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = (event.target as Element).closest('a');
+        const href = link?.getAttribute('href');
+        if (!href?.startsWith('/') || href.startsWith('//') || link?.target || link?.hasAttribute('download')) return;
+        event.preventDefault();
+        setMenuOpen(false);
+        onNavigate(href);
+      }}
+      className={cx("jg-nav", scrolled && "jg-nav-scrolled", items.length > 8 && "jg-nav-many", className)}
       style={style}
     >
       <div
@@ -144,11 +155,13 @@ export function SiteNav({
       <nav
         className={cx("jg-nav-panel", !menuOpen && "jg-nav-panel-closed")}
         aria-label="Mobile"
+        aria-hidden={!menuOpen}
       >
         {items.map((link, i) => (
           <a
             key={link.href}
             href={link.href}
+            tabIndex={menuOpen ? 0 : -1}
             onClick={() => setMenuOpen(false)}
             className="jg-nav-panel-link"
             style={{

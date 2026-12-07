@@ -13,7 +13,7 @@ export const sofiaPro = localFont({
   variable: '--jg-font-sofia',
 });
 
-/* Keep the original Mario lettering for Latin navigation and branding. */
+/* Keep the original Mario font for legacy decorative components. */
 export const marioLatin = localFont({
   src: '../public/MarioFontv3Remakefull.ttf',
   display: 'swap',
@@ -36,4 +36,13 @@ export const journalChineseBody = localFont({
   display: 'swap',
   preload: false,
   variable: '--jg-font-zh-body',
+});
+
+// Preloaded once by the persistent root layout, including direct category loads.
+export const journalLatinDisplay = localFont({
+  src: '../public/fonts/prototype-fredoka.ttf',
+  variable: '--jg-font-journal-display',
+  weight: '300 700',
+  display: 'block',
+  preload: true,
 });

@@ -304,8 +304,15 @@ export function blockWordMetrics(word: string, layout?: WordLayoutInput) {
   const clipW = (wl.clipRight - wl.clipLeft) * fullWidth;
   const heightUnits = BOX_TOP + BOX_BOTTOM;
   const aspect = heightUnits / Math.max(clipW, 1);
+  const inkTop = Math.min(...letters.flatMap((l) =>
+    polygonsOf(l.ch).flatMap((polygon) => polygon.map((point) => point[1]!)),
+  ));
+  // Blank SVG headroom grows with short words. Expose it so page heroes
+  // can space from the visible outlines without changing letter geometry.
+  const topInset = Math.max(0, BOX_TOP + S * (inkTop - DEFAULT_BORDER_WIDTH / 2));
   return {
     aspect,
+    topInsetVw: Number.isFinite(topInset) ? topInset / Math.max(clipW, 1) * 100 : 0,
     riseVw: wl.boundaryFrac * aspect * 100,
   };
 }

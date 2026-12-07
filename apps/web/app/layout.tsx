@@ -1,8 +1,9 @@
+import { cookies } from 'next/headers';
 import type { Metadata, Viewport } from 'next';
 import { SEED_CONTENT } from '@joey/content';
 import { getSiteContent } from '@joey/content/server';
 import { SiteChrome } from '@/components/chrome';
-import { journalChineseBody, journalChineseDisplay, marioLatin, sofiaPro } from './fonts';
+import { journalChineseBody, journalChineseDisplay, journalLatinDisplay, marioLatin, sofiaPro } from './fonts';
 import '@joey/ui/styles.css';
 import './globals.css';
 
@@ -63,10 +64,11 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const content = await getSiteContent();
+  const locale = cookies().get('jg-lang')?.value === 'zh' ? 'zh' : 'en';
   return (
     <html
-      lang="en"
-      className={`${sofiaPro.variable} ${marioLatin.variable} ${journalChineseDisplay.variable} ${journalChineseBody.variable}`}
+      lang={locale === 'zh' ? 'zh-CN' : 'en'}
+      className={`${sofiaPro.variable} ${journalLatinDisplay.variable} ${marioLatin.variable} ${journalChineseDisplay.variable} ${journalChineseBody.variable}`}
       style={{
         ['--jg-font-body' as never]: 'var(--jg-font-sofia), var(--jg-font-zh-body)',
         /* Keep Latin lettering; use the Journal's display face for Chinese glyphs. */
@@ -74,7 +76,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       }}
     >
       <body>
-        <SiteChrome chrome={content.chrome}>{children}</SiteChrome>
+        <SiteChrome initialLocale={locale} chrome={content.chrome} categories={content.categories}>{children}</SiteChrome>
       </body>
     </html>
   );

@@ -16,7 +16,7 @@ type CloudinaryUploadResponse = {
 };
 
 export async function POST(req: Request) {
-  if (!isAuthed()) {
+  if (!await isAuthed(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;

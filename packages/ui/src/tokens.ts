@@ -46,10 +46,12 @@ export const EDITORIAL_STRIPES =
   "repeating-linear-gradient(135deg, #FFFFFF 0px, #FFFFFF 10px, #E4F4FC 10px, #E4F4FC 20px)";
 
 /** Fine white stripes tinted to the collection hero. */
-export function collectionStripes(
-  slug: keyof typeof COLLECTION_PALETTES,
-): string {
-  const palette = COLLECTION_PALETTES[slug];
+export function collectionPalette(slug: string, palette?: keyof typeof EDITORIAL_PALETTES) {
+  return palette ? EDITORIAL_PALETTES[palette] : COLLECTION_PALETTES[slug as keyof typeof COLLECTION_PALETTES] ?? EDITORIAL_PALETTES.blue;
+}
+
+export function collectionStripes(slug: string, selected?: keyof typeof EDITORIAL_PALETTES): string {
+  const palette = collectionPalette(slug, selected);
   const tint =
     palette === EDITORIAL_PALETTES.blue
       ? "#E4F4FC"

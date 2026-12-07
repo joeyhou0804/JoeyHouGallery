@@ -1,15 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Alert, Btn, C, ConfirmModal, PageHeader, Panel, PlusSvg } from '@joey/ui';
-import { SECTION_BY_SLUG } from '@joey/content';
-import type { PageBlock, SectionContent, SectionSlug } from '@joey/content';
-import { apiFetch, CenteredLoader, DirtyBar, LocalizedField, useContent, useDirty } from '../../_components';
+import { Alert, Btn, C, ConfirmModal, Field, Input, Select, PageHeader, Panel, PlusSvg } from '@joey/ui';
+import type { PageBlock, SectionContent, SectionMeta } from '@joey/content';
+import { apiFetch, CenteredLoader, DirtyBar, ImagePathField, LocalizedField, useContent, useDirty } from '../../_components';
 import { BlockEditor, emptyBlock } from './_editors';
 
-export default function SectionEditor({ slug }: { slug: SectionSlug }) {
+export default function SectionEditor({ meta }: { meta: SectionMeta }) {
+  const slug = meta.slug;
   const state = useContent<SectionContent>(slug);
-  const meta = SECTION_BY_SLUG[slug];
 
   if (state.status === 'loading') return <CenteredLoader label={`Loading ${meta.title.en}`} />;
   if (state.status === 'error') {
@@ -19,17 +18,17 @@ export default function SectionEditor({ slug }: { slug: SectionSlug }) {
       </Panel>
     );
   }
-  return <SectionForm slug={slug} initial={state.data} hasDb={state.hasDb} />;
+  return <SectionForm meta={meta} initial={state.data} hasDb={state.hasDb} />;
 }
 
-function SectionForm({ slug, initial, hasDb }: { slug: SectionSlug; initial: SectionContent; hasDb: boolean }) {
-  const meta = SECTION_BY_SLUG[slug];
+function SectionForm({ meta, initial, hasDb }: { meta: SectionMeta; initial: SectionContent; hasDb: boolean }) {
+  const slug = meta.slug;
   const { data, setData, dirty, reset, markSaved } = useDirty<SectionContent>(initial);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [savedFlash, setSavedFlash] = useState(false);
   const [deleteIndex, setDeleteIndex] = useState<number | null>(null);
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => Object.fromEntries(initial.blocks.map((b) => [b.id, true])));
 
   const setBlock = (i: number, b: PageBlock) => setData({ ...data, blocks: data.blocks.map((x, j) => (j === i ? b : x)) });
   const moveBlock = (i: number, dir: -1 | 1) => {
@@ -42,7 +41,12 @@ function SectionForm({ slug, initial, hasDb }: { slug: SectionSlug; initial: Sec
     blocks[j] = a;
     setData({ ...data, blocks });
   };
-  const addBlock = (type: PageBlock['type']) => setData({ ...data, blocks: [...data.blocks, emptyBlock(type)] });
+  const addBlock = (type: PageBlock['type'], role: 'project' | 'subsection' = 'project') => {
+    const block = emptyBlock(type);
+    if (block.type === 'intro') block.role = role;
+    setData({ ...data, blocks: [...data.blocks, block] });
+    setCollapsed((c) => ({ ...c, [block.id]: false }));
+  };
 
   const save = async () => {
     setSaving(true);
@@ -80,15 +84,26 @@ function SectionForm({ slug, initial, hasDb }: { slug: SectionSlug; initial: Sec
       {savedFlash && !dirty && (
         <div style={{ marginBottom: 18 }}>
           <Alert tone="success" onClose={() => setSavedFlash(false)}>
-            Saved — the site now serves this version.
+            Published — your changes are live on the gallery.
           </Alert>
         </div>
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-        <Panel title="Section title">
+        <Panel title="Page title">
+          <p style={{ marginTop: 0, color: C.brown, lineHeight: 1.6 }}>Arrange sections below with the arrow controls. Add a main project for a striped introduction, then add colored subsections, images, or videos. Save to publish.</p>
+          <a href={`https://www.joeyhou.gallery/${slug}`} target="_blank" rel="noreferrer">View public page ↗</a>
           <LocalizedField label="Title" value={data.title} onChange={(title) => setData({ ...data, title })} />
         </Panel>
+
+        {data.meta && <Panel title="Category design">
+          <div style={{ display: 'grid', gap: 16 }}>
+            <Field label="Divider word"><Input value={data.meta.word} maxLength={12} onChange={(e) => setData({ ...data, meta: { ...data.meta!, word: e.target.value.toUpperCase().replace(/[^A-Z]/g, '') } })} /></Field>
+            <Field label="Palette"><Select value={data.meta.palette} onChange={(e) => setData({ ...data, meta: { ...data.meta!, palette: e.target.value as 'blue' | 'pink' | 'mint' } })}><option value="blue">Blue</option><option value="pink">Pink</option><option value="mint">Mint</option></Select></Field>
+            <LocalizedField label="Homepage description" textarea value={data.meta.blurb} onChange={(blurb) => setData({ ...data, meta: { ...data.meta!, blurb } })} />
+            <ImagePathField label="Character image" value={data.meta.character} onChange={(character) => setData({ ...data, meta: { ...data.meta!, character: character ?? '' } })} />
+          </div>
+        </Panel>}
 
         {data.blocks.map((block, i) => (
           <BlockEditor
@@ -115,13 +130,16 @@ function SectionForm({ slug, initial, hasDb }: { slug: SectionSlug; initial: Sec
                 marginRight: 4,
               }}
             >
-              Add block:
+              Add section:
             </span>
             <Btn variant="subtle" size="sm" icon={<PlusSvg size={13} />} onClick={() => addBlock('intro')}>
-              Intro
+              Main project
+            </Btn>
+            <Btn variant="subtle" size="sm" icon={<PlusSvg size={13} />} onClick={() => addBlock('intro', 'subsection')}>
+              Subsection
             </Btn>
             <Btn variant="subtle" size="sm" icon={<PlusSvg size={13} />} onClick={() => addBlock('gallery')}>
-              Gallery
+              Images / pages
             </Btn>
             <Btn variant="subtle" size="sm" icon={<PlusSvg size={13} />} onClick={() => addBlock('videos')}>
               Videos

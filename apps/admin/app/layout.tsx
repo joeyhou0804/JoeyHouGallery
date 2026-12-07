@@ -14,6 +14,14 @@ const sofia = localFont({
   display: 'swap',
 });
 
+const display = localFont({
+  src: '../../web/public/fonts/prototype-fredoka.ttf',
+  variable: '--jg-font-logo',
+  weight: '300 700',
+  display: 'block',
+  preload: true,
+});
+
 export const metadata: Metadata = {
   title: 'Joey Hou Gallery — Admin',
   description: 'Content admin for Joey Hou Gallery',
@@ -22,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={sofia.variable}>
+    <html lang="en" className={`${sofia.variable} ${display.variable}`}>
       <body
         style={
           {

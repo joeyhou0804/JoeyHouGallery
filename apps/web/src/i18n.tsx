@@ -27,12 +27,17 @@ function readStoredLocale(): Locale {
   }
 }
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('en');
+export function LanguageProvider({ children, initialLocale = 'en' }: { children: React.ReactNode; initialLocale?: Locale }) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
-  // Hydrate from localStorage after mount (server render stays 'en')
+  // Migrate the earlier browser-only preference once. Subsequent requests
+  // render the selected language on the server, including the logo.
   useEffect(() => {
-    setLocaleState(readStoredLocale());
+    if (!document.cookie.split('; ').some((entry) => entry.startsWith(`${STORAGE_KEY}=`))) {
+      const stored = readStoredLocale();
+      setLocaleState(stored);
+      document.cookie = `${STORAGE_KEY}=${stored}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    }
   }, []);
 
   useEffect(() => {
@@ -41,6 +46,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
+    document.cookie = `${STORAGE_KEY}=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {

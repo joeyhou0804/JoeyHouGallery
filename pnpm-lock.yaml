@@ -20,6 +20,9 @@ importers:
       '@joey/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@vercel/postgres':
+        specifier: ^0.8.0
+        version: 0.8.0
       next:
         specifier: 14.1.3
         version: 14.1.3(react-dom@18.2.0)(react@18.2.0)

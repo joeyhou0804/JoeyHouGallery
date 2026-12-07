@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-- `apps/web/`: Public gallery site (Next.js 14 App Router, port 3003). Pages in `app/`, shared client components in `src/components/`, homepage in `src/home/`, i18n context in `src/i18n.tsx`. Static assets in `public/` (fonts, character art in `public/titles/`).
+- `apps/web/`: Public gallery site (Next.js 14 App Router, port 3003). Pages in `app/`, admin-created category pages in `app/[category]/`, shared client components in `src/components/`, homepage in `src/home/`, i18n context in `src/i18n.tsx`. Static assets in `public/` (fonts, character art in `public/titles/`).
 - `apps/admin/`: Content admin (Next.js 14, port 3000). Authenticated pages under `app/(dashboard)/`, shared editor widgets in `app/(dashboard)/_components.tsx`, auth in `lib/auth.ts`, API routes in `app/api/admin/`.
 - `packages/ui/`: `@joey/ui` design system (tokens, SVG icons, components, admin kit, `src/styles.css`). Shared visual/interaction components belong here, not in apps.
 - `packages/content/`: `@joey/content` content model + `SEED_CONTENT` + `SECTIONS` registry (`src/`), Postgres persistence (`src/server.ts`, subpath `@joey/content/server`), seed script (`scripts/seed.ts`).

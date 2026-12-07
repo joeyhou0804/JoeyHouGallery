@@ -5,9 +5,9 @@
    switches the whole site; the footer carries the 4 social links. */
 
 import * as React from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { SiteFooter, SiteLogo, SiteNav, type NavItem } from '@joey/ui';
-import { SECTIONS, type ChromeContent, type SocialLink } from '@joey/content';
+import { SECTIONS, type ChromeContent, type SectionMeta, type SectionSlug, type Locale, type SocialLink } from '@joey/content';
 import { LanguageProvider, useLocale } from '@/i18n';
 
 /* ---------- minimal brand glyphs for the footer socials ---------- */
@@ -55,15 +55,16 @@ const SOCIAL_GLYPHS: Record<SocialLink['id'], () => React.ReactElement> = {
 
 /* ---------- inner chrome (needs the provider above it) ---------- */
 
-function ChromeInner({ chrome, children }: { chrome: ChromeContent; children: React.ReactNode }) {
+function ChromeInner({ chrome, categories, children }: { chrome: ChromeContent; categories: SectionMeta[]; children: React.ReactNode }) {
   const { locale, setLocale, t } = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
 
   const navItems: NavItem[] = [
     { href: '/', label: t(chrome.nav.home), active: pathname === '/' },
-    ...SECTIONS.map((s) => ({
+    ...categories.map((s) => ({
       href: s.path,
-      label: t(chrome.nav.sections[s.slug]),
+      label: t(chrome.nav.sections[s.slug as SectionSlug] ?? s.title),
       active: pathname === s.path,
     })),
   ];
@@ -92,6 +93,7 @@ function ChromeInner({ chrome, children }: { chrome: ChromeContent; children: Re
   return (
     <>
       <SiteNav
+        onNavigate={(href) => router.push(href)}
         items={navItems}
         locale={locale}
         onLocaleChange={setLocale}
@@ -111,14 +113,18 @@ function ChromeInner({ chrome, children }: { chrome: ChromeContent; children: Re
 
 export function SiteChrome({
   chrome,
+  categories = SECTIONS,
+  initialLocale = 'en',
   children,
 }: {
   chrome: ChromeContent;
+  categories?: SectionMeta[];
+  initialLocale?: Locale;
   children: React.ReactNode;
 }) {
   return (
-    <LanguageProvider>
-      <ChromeInner chrome={chrome}>{children}</ChromeInner>
+    <LanguageProvider initialLocale={initialLocale}>
+      <ChromeInner chrome={chrome} categories={categories}>{children}</ChromeInner>
     </LanguageProvider>
   );
 }

@@ -8,6 +8,7 @@ export function reflowSectionParagraphs(
   section: SectionContent,
 ): SectionContent {
   const reference = SEED_CONTENT.sections[section.slug];
+  if (!reference) return section;
   const sameCopy = (value: string | string[], locale: "en" | "zh") =>
     (Array.isArray(value) ? value.join(locale === "zh" ? "" : " ") : value)
       .replace(/\s*\n\s*/g, locale === "zh" ? "" : " ")

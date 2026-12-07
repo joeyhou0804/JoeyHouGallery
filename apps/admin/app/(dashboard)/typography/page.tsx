@@ -4,12 +4,12 @@
    (letter positions, boundary height, page-edge cuts, per-junction paint
    order) and saves them as `wordLayout` on the home/section content. */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Alert,
   Btn,
   C,
-  COLLECTION_PALETTES,
+  collectionPalette,
   EDITORIAL_STRIPES,
   collectionStripes,
   Chip,
@@ -21,12 +21,12 @@ import {
 } from '@joey/ui';
 import type { WordLayoutInput } from '@joey/ui';
 import { SECTIONS } from '@joey/content';
-import type { HomeContent, SectionContent } from '@joey/content';
+import type { HomeContent, SectionContent, SectionMeta } from '@joey/content';
 import { apiFetch, CenteredLoader, DirtyBar, useContent, useDirty } from '../_components';
 import AdminShell from '../_shell';
 import { TypographyCanvas } from './_canvas';
 
-type Target = { key: string; label: string; word: string; secondary?: boolean };
+type Target = { key: string; label: string; word: string; secondary?: boolean; palette?: SectionMeta['palette'] };
 
 const TARGETS: Target[] = [
   { key: 'home', label: 'Home', word: 'GALLERY' },
@@ -43,6 +43,10 @@ export default function TypographyPage() {
 }
 
 function TypographyInner() {
+  const [targets, setTargets] = useState(TARGETS);
+  useEffect(() => {
+    apiFetch<{ categories: SectionMeta[] }>('/api/admin/content').then(({ categories }) => setTargets([...TARGETS.slice(0, 2), ...categories.map((s) => ({ key: s.slug, label: s.title.en, word: s.word, palette: s.palette }))])).catch(() => {});
+  }, []);
   const [target, setTarget] = useState<Target>(TARGETS[0]!);
   return (
     <>
@@ -54,7 +58,7 @@ function TypographyInner() {
       />
       <Panel title="Choose a word" pad={14} style={{ marginBottom: 18 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {TARGETS.map((t) => (
+          {targets.map((t) => (
             <Btn
               key={`${t.key}-${t.word}`}
               variant={t.key === target.key && t.word === target.word ? 'primary' : 'subtle'}
@@ -110,7 +114,7 @@ function TypographyForm({
       ? target.secondary
         ? C.pinkDeep
         : C.pageBlue
-      : (COLLECTION_PALETTES[target.key as keyof typeof COLLECTION_PALETTES]?.bottom ?? C.pageBlue);
+      : collectionPalette(target.key, target.palette).bottom;
 
   const save = async () => {
     setSaving(true);
@@ -175,7 +179,7 @@ function TypographyForm({
               ? target.secondary
                 ? C.pinkDeep
                 : EDITORIAL_STRIPES
-              : collectionStripes(target.key as keyof typeof COLLECTION_PALETTES)
+              : collectionStripes(target.key, target.palette)
           }
           face={lighten(edgeColor, 0.18)}
           edge={edgeColor}

@@ -1063,3 +1063,8 @@
         .jg-prototype-tag { font-size:8px; letter-spacing:1.8px; color:#d7c7c4; display:block; }
         .jg-prototype-description { display:block; font-size:10px; color:#e7dcd9; }
         @media(max-width:480px) { .jg-prototype-switcher { gap:8px; padding:10px; bottom:10px; } .jg-prototype-switcher > div { min-width:0; } .jg-prototype-description { max-width:220px; } }
+
+/* Large catalogues keep every category accessible without crowding the logo. */
+.jg-nav-many .jg-nav-desktop { display: none; }
+.jg-nav-many .jg-nav-mobile { display: flex; }
+.jg-nav-many .jg-nav-panel { display: block; max-height: calc(100dvh - 80px); overflow-y: auto; }

@@ -25,7 +25,7 @@ import type { ContentLink, Localized } from '@joey/content';
 /* ---------- fetch helper ---------- */
 
 export async function apiFetch<T>(input: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(input, init);
+  const res = await fetch(`/admin${input}`, init);
   let json: unknown = null;
   try {
     json = await res.json();
@@ -525,7 +525,7 @@ export function ImagesField({
       <div className="adm-thumb-grid">
         {images.map((url, i) => (
           <div key={`${url}-${i}`} className="adm-thumb">
-            <img src={url} alt="" loading="lazy" />
+            <img src={url.startsWith('/') ? `https://www.joeyhou.gallery${url}` : url} alt="" loading="lazy" />
             <div style={{ position: 'absolute', top: 6, right: 6, display: 'flex', gap: 5 }}>
               <IconBtn label="Move earlier" size={26} disabled={i === 0} onClick={() => move(i, -1)}>
                 <ChevronSvg dir="left" size={13} />
@@ -568,7 +568,7 @@ export function ImagePathField({
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
         {value ? (
           <span className="adm-thumb" style={{ width: 46, height: 46, flex: 'none', aspectRatio: 'auto' }}>
-            <img src={value} alt="" />
+            <img src={value.startsWith('/') ? `https://www.joeyhou.gallery${value}` : value} alt="" />
           </span>
         ) : null}
         <div style={{ flex: 1, minWidth: 0 }}>

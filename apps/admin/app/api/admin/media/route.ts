@@ -36,7 +36,7 @@ function notConfigured() {
 }
 
 export async function GET(req: Request) {
-  if (!isAuthed()) {
+  if (!await isAuthed(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   const env = cloudinaryEnv();
@@ -69,7 +69,7 @@ export async function GET(req: Request) {
 }
 
 export async function DELETE(req: Request) {
-  if (!isAuthed()) {
+  if (!await isAuthed(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   const env = cloudinaryEnv();
@@ -82,7 +82,7 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
   const publicId = body.publicId;
-  if (typeof publicId !== 'string' || !publicId) {
+  if (typeof publicId !== 'string' || !publicId.startsWith('jgallery/')) {
     return NextResponse.json({ error: 'Missing publicId' }, { status: 400 });
   }
 

@@ -65,3 +65,13 @@ describe('project background hierarchy', () => {
     ]);
   });
 });
+
+it('uses the authored section level for new custom categories', () => {
+  const title = { en: 'New', zh: '新' };
+  const panels = sectionPanels({ slug: 'photography', title, blocks: [
+    { type: 'intro', id: 'main', title, role: 'project' },
+    { type: 'intro', id: 'details', title, role: 'subsection' },
+    { type: 'gallery', id: 'photos', images: ['/image.png'] },
+  ] });
+  expect(panels.map((p) => p.background)).toEqual(['striped', 'colored', 'colored']);
+});

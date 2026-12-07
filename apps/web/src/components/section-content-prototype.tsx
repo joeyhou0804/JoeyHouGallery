@@ -4,7 +4,7 @@
 import * as React from 'react';
 import {
   BtnArrow,
-  COLLECTION_PALETTES,
+  collectionPalette,
   EDITORIAL_PALETTES,
   EditorialGallery,
   DocumentReader,
@@ -23,7 +23,7 @@ const PALETTES = [EDITORIAL_PALETTES.pink, EDITORIAL_PALETTES.mint, EDITORIAL_PA
 export function SectionContentPrototype({ section }: { section: SectionContent }) {
   const { t, locale } = useLocale();
   const panels = sectionPanels(section);
-  const hero = COLLECTION_PALETTES[section.slug];
+  const hero = collectionPalette(section.slug, section.meta?.palette);
   const heroIndex = PALETTES.indexOf(hero);
   let contentIndex = 0;
   const palettes = panels.map((panel) =>

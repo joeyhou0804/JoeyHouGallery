@@ -3,15 +3,16 @@ import * as fs from "fs";
 import * as path from "path";
 import { SEED_CONTENT } from "./seed";
 import { reflowSectionParagraphs } from "./paragraphs";
-import { SECTION_SLUGS } from "./sections";
+import { SECTIONS, SECTION_SLUGS } from "./sections";
 import type {
   ChromeContent,
   HomeContent,
   SectionContent,
+  SectionMeta,
   SiteContent,
 } from "./types";
 
-export type ContentKey = "home" | "chrome" | (typeof SECTION_SLUGS)[number];
+export type ContentKey = string;
 
 export const CONTENT_KEYS: ContentKey[] = ["home", "chrome", ...SECTION_SLUGS];
 
@@ -30,6 +31,7 @@ const STORE_FILENAME = ".content-overrides.json";
 let storeFile: string | null | undefined;
 
 function storeFilePath(): string | null {
+  if (process.env.NODE_ENV === "production") return null;
   if (storeFile !== undefined) return storeFile;
   try {
     // The apps live at apps/web and apps/admin — walk up from cwd until the
@@ -151,7 +153,9 @@ export async function getSiteContent(): Promise<SiteContent> {
       );
     }
 
+    const categories = mergeCustomSections(sections, Object.fromEntries(byKey));
     return {
+      categories,
       home: (byKey.get("home") ?? SEED_CONTENT.home) as HomeContent,
       chrome: (byKey.get("chrome") ?? SEED_CONTENT.chrome) as ChromeContent,
       sections,
@@ -165,7 +169,9 @@ export async function getSiteContent(): Promise<SiteContent> {
       (store[slug]?.data ?? SEED_CONTENT.sections[slug]) as SectionContent,
     );
   }
+  const categories = mergeCustomSections(sections, Object.fromEntries(Object.entries(store).map(([key, row]) => [key, row.data])));
   return {
+    categories,
     home: (store.home?.data ?? SEED_CONTENT.home) as HomeContent,
     chrome: (store.chrome?.data ?? SEED_CONTENT.chrome) as ChromeContent,
     sections,
@@ -207,4 +213,30 @@ export async function listContentMeta(): Promise<ContentMeta[]> {
   return Object.entries(store)
     .map(([key, row]) => ({ key, updatedAt: row.updatedAt }))
     .sort((a, b) => a.key.localeCompare(b.key));
+}
+
+/** Custom categories are stored together with their content, so creation is atomic. */
+function mergeCustomSections(sections: SiteContent['sections'], documents: Record<string, unknown>): SectionMeta[] {
+  const categories: SectionMeta[] = SECTIONS.map((meta) => ({ ...meta, title: sections[meta.slug].title }));
+  for (const [key, value] of Object.entries(documents).sort(([a], [b]) => a.localeCompare(b))) {
+    if (CONTENT_KEYS.includes(key) || !value || typeof value !== 'object') continue;
+    const section = value as SectionContent;
+    if (!section.meta || section.slug !== key || section.meta.slug !== key || !Array.isArray(section.blocks)) continue;
+    sections[key] = section;
+    categories.push({ ...section.meta, title: section.title });
+  }
+  return categories;
+}
+
+export async function createCategory(section: SectionContent): Promise<boolean> {
+  if (hasDb()) {
+    await ensureTable();
+    const { rows } = await sql`INSERT INTO jg_content(key,data) VALUES(${section.slug},${JSON.stringify(section)}::jsonb) ON CONFLICT(key) DO NOTHING RETURNING key`;
+    return rows.length === 1;
+  }
+  const store = readStore();
+  if (store[section.slug] || CONTENT_KEYS.includes(section.slug)) return false;
+  store[section.slug] = { data: section, updatedAt: new Date().toISOString() };
+  writeStore(store);
+  return true;
 }

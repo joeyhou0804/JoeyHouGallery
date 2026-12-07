@@ -21,7 +21,10 @@ export function sectionPanels(section: SectionContent): SectionPanel[] {
   let projectTitle = section.title;
   return section.blocks.flatMap((block): SectionPanel[] => {
     const main =
-      block.type === 'intro' && !(section.slug === 'handbooks' && HANDBOOK_EDITIONS.has(block.id));
+      block.type === 'intro' &&
+      block.role !== 'subsection' &&
+      (block.role === 'project' ||
+        !(section.slug === 'handbooks' && HANDBOOK_EDITIONS.has(block.id)));
     if (main) {
       projectTitle = block.title ?? section.title;
       const intro: SectionPanel = {

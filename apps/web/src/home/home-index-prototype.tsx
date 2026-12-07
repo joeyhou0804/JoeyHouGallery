@@ -8,6 +8,7 @@ import {
   BlockWord,
   C,
   COLLECTION_PALETTES,
+  collectionPalette,
   EDITORIAL_STRIPES,
   ChunkyButton,
   PatternBg,
@@ -438,7 +439,7 @@ export function VariantC({ content }: { content: SiteContent }) {
           <div className="gc-index-heading">
             <div>
               <p className="gp-eyebrow">
-                {copy('THE COMPLETE INDEX / 01—07', '完整作品索引 / 01—07')}
+                {copy('THE COMPLETE INDEX', '完整作品索引')}
               </p>
               <h2>
                 {copy('Where shall', '从哪里')}
@@ -457,6 +458,17 @@ export function VariantC({ content }: { content: SiteContent }) {
             </span>
           </div>
           <CollectionMenu content={content} />
+          <div className="gc-menu gc-custom-menu">
+            {content.categories?.filter((s) => !SECTIONS.some((builtIn) => builtIn.slug === s.slug)).map((s) => {
+              const palette = collectionPalette(s.slug, s.palette);
+              return <a key={s.slug} href={s.path} className="gc-custom-category gc-collection-link" style={{ '--collection-top': palette.top, '--collection-bottom': palette.bottom, '--collection-ink': palette.ink } as React.CSSProperties}>
+                <FrontendPattern variant="portfolio" color="#fff" opacity={0.2} />
+                <div><p className="gp-eyebrow">{s.word}</p><h3>{copy(s.title.en, s.title.zh)}</h3><p>{copy(s.blurb.en, s.blurb.zh)}</p></div>
+                <img src={s.character} alt="" loading="lazy" />
+                <span className="gc-section-action">{copy('Explore', '探索')}<ArrowSvg size={18} strokeWidth={3} /></span>
+              </a>;
+            })}
+          </div>
         </div>
       </section>
       <EditableDivider word="CREATE" layout={layouts.CREATE} />

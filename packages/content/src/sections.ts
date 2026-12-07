@@ -1,6 +1,6 @@
 import type { SectionMeta, SectionSlug } from './types';
 
-export const SECTIONS: SectionMeta[] = [
+export const SECTIONS: (SectionMeta & { slug: SectionSlug })[] = [
   {
     slug: 'apps',
     path: '/apps',

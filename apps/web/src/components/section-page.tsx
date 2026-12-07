@@ -4,7 +4,7 @@ import * as React from 'react';
 import {
   BlockWordBackdrop,
   C,
-  COLLECTION_PALETTES,
+  collectionPalette,
   collectionStripes,
   CharacterFloat,
   PatternBg,
@@ -22,9 +22,9 @@ function PageHero({ meta, wordLayout }: { meta: SectionMeta; wordLayout?: WordLa
   const word = meta.word;
   // The giant word is crossed by the hero/band boundary at the layout's
   // boundaryFrac height; its tops rise this far into the hero.
-  const riseVw = blockWordMetrics(word, wordLayout).riseVw;
-  const palette = COLLECTION_PALETTES[meta.slug];
-  const background = `linear-gradient(180deg, ${palette.top} 0%, ${palette.bottom} calc(100% - ${riseVw}vw - 40px), ${palette.bottom} 100%)`;
+  const { riseVw, topInsetVw } = blockWordMetrics(word, wordLayout);
+  const palette = collectionPalette(meta.slug, meta.palette);
+  const background = `linear-gradient(180deg, ${palette.top} 0%, ${palette.bottom} calc(100% - ${riseVw - topInsetVw}vw - 16px), ${palette.bottom} 100%)`;
 
   return (
     <section style={{ position: 'relative', overflow: 'hidden', background }}>
@@ -52,7 +52,7 @@ function PageHero({ meta, wordLayout }: { meta: SectionMeta; wordLayout?: WordLa
           maxWidth: 1152,
           margin: '0 auto',
           width: '100%',
-          padding: `clamp(44px, 6vw, 76px) 24px calc(${riseVw}vw + clamp(24px, 3vw, 40px))`,
+          padding: `clamp(44px, 6vw, 76px) 24px calc(${riseVw - topInsetVw}vw + clamp(8px, 1vw, 16px))`,
         }}
       >
         <SectionHeading
@@ -86,7 +86,7 @@ function WordSeparator({ meta, wordLayout }: { meta: SectionMeta; wordLayout?: W
   const { t } = useLocale();
   const word = meta.word;
   const riseVw = blockWordMetrics(word, wordLayout).riseVw;
-  const edgeColor = COLLECTION_PALETTES[meta.slug].bottom;
+  const edgeColor = collectionPalette(meta.slug, meta.palette).bottom;
   return (
     <div style={{ position: 'relative', zIndex: 3, margin: `calc(-${riseVw}vw) 0 0` }}>
       <BlockWordBackdrop
@@ -114,9 +114,9 @@ export function SectionPage({
   return (
     <div
       className="gallery-section-page"
-      style={{ '--section-stripes': collectionStripes(meta.slug) } as React.CSSProperties}
+      style={{ '--section-stripes': collectionStripes(meta.slug, meta.palette) } as React.CSSProperties}
     >
-      <PageHero meta={meta} wordLayout={section.wordLayout} />
+      <PageHero meta={{ ...meta, title: section.title }} wordLayout={section.wordLayout} />
       <WordSeparator meta={meta} wordLayout={section.wordLayout} />
       <SectionContentPrototype section={section} />
     </div>

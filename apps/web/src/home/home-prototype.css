@@ -1,6 +1,6 @@
 /* Throwaway, scoped homepage exploration. Fredoka is shared with the Studio reference. */
 .gallery-prototype {
-  --gp-display: 'Gallery Prototype Fredoka', var(--jg-font-zh-display), sans-serif;
+  --gp-display: var(--jg-font-journal-display), var(--jg-font-zh-display), sans-serif;
   color: #432f2f;
   background: white;
   overflow: clip;
@@ -1041,7 +1041,7 @@
 body:has(.gallery-prototype) .jg-nav,
 body:has(.gallery-prototype) > footer,
 .gallery-prototype {
-  --jg-font-display: 'Gallery Prototype Fredoka', var(--jg-font-zh-display), sans-serif;
+  --jg-font-display: var(--jg-font-journal-display), var(--jg-font-zh-display), sans-serif;
 }
 body:has(.gallery-prototype) .jg-nav-link-active {
   background: #e2f5fa;

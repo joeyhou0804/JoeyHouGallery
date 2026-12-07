@@ -32,6 +32,7 @@ export type GalleryItem = {
 };
 
 export type IntroBlock = {
+  role?: "project" | "subsection";
   type: "intro";
   id: string;
   title: Localized;
@@ -90,7 +91,8 @@ export type WordLayout = {
 };
 
 export type SectionContent = {
-  slug: SectionSlug;
+  slug: string;
+  meta?: SectionMeta;
   title: Localized;
   // ordered content blocks as rendered top-to-bottom on the page
   blocks: PageBlock[];
@@ -99,7 +101,8 @@ export type SectionContent = {
 };
 
 export type SectionMeta = {
-  slug: SectionSlug;
+  slug: string;
+  palette?: "blue" | "pink" | "mint";
   path: string;
   // giant decorative separator word on the page (always English — ornament)
   word: string;
@@ -180,6 +183,7 @@ export type ChromeContent = {
 
 export type SiteContent = {
   home: HomeContent;
-  sections: Record<SectionSlug, SectionContent>;
+  sections: Record<SectionSlug, SectionContent> & Record<string, SectionContent>;
+  categories?: SectionMeta[];
   chrome: ChromeContent;
 };

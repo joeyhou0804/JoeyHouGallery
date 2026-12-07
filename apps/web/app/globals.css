@@ -1,10 +1,3 @@
-@font-face {
-  font-family: 'Gallery Prototype Fredoka';
-  src: url('/fonts/prototype-fredoka.ttf') format('truetype');
-  font-weight: 300 700;
-  font-display: swap;
-}
-
 /* Joey Hou Gallery — global reset & base styles.
    The design system itself lives in @joey/ui/styles.css (jg-* classes);
    this file is only the app-level shell. */
@@ -29,7 +22,7 @@ body {
 }
 
 body {
-  --jg-font-logo: 'Gallery Prototype Fredoka', var(--jg-font-zh-display), sans-serif;
+  --jg-font-logo: var(--jg-font-journal-display), var(--jg-font-zh-display), sans-serif;
   background: #ffffff;
   color: var(--jg-brown, #432f2f);
   font-family: var(--jg-font-body), system-ui, sans-serif;
@@ -95,3 +88,6 @@ a {
     scroll-behavior: auto;
   }
 }
+
+/* The navigation keeps the Journal lettering on every route. */
+.jg-nav { --jg-font-display: var(--jg-font-logo); }

@@ -26,7 +26,7 @@ import {
 } from '@joey/ui';
 import type { IconProps } from '@joey/ui';
 import { SECTIONS } from '@joey/content';
-import type { SectionSlug } from '@joey/content';
+import type { SectionSlug, SectionMeta } from '@joey/content';
 
 export const SECTION_ICONS: Record<SectionSlug, React.ComponentType<IconProps>> = {
   apps: ControllerSvg,
@@ -40,10 +40,10 @@ export const SECTION_ICONS: Record<SectionSlug, React.ComponentType<IconProps>> 
 
 const HUE_COLORS = { red: C.red, yellow: C.yellow, blue: C.blue, green: C.green } as const;
 
-export function SectionIconChip({ slug, size = 40 }: { slug: SectionSlug; size?: number }) {
+export function SectionIconChip({ slug, size = 40 }: { slug: string; size?: number }) {
   const meta = SECTIONS.find((s) => s.slug === slug);
   const hue = meta ? HUE_COLORS[meta.hue] : C.gray;
-  const Icon = SECTION_ICONS[slug];
+  const Icon = SECTION_ICONS[slug as SectionSlug] ?? FrameSvg;
   return (
     <span
       aria-hidden="true"
@@ -78,14 +78,18 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const router = useRouter();
   const pathname = usePathname();
   const [checking, setChecking] = useState(true);
+  const [categories, setCategories] = useState<SectionMeta[]>(SECTIONS);
+  useEffect(() => {
+    fetch('/admin/api/admin/content').then((r) => r.ok ? r.json() : null).then((data) => { if (data?.categories) setCategories(data.categories); }).catch(() => {});
+  }, [pathname]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [contentOpen, setContentOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/api/admin/auth', { cache: 'no-store' })
+    fetch('/admin/api/admin/auth', { cache: 'no-store' })
       .then((res) => {
-        if (res.status === 401) {
+        if (!res.ok) {
           router.replace('/login');
         } else if (!cancelled) {
           setChecking(false);
@@ -104,7 +108,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   }, [pathname]);
 
   const handleLogout = async () => {
-    await fetch('/api/admin/auth', { method: 'DELETE' }).catch(() => undefined);
+    await fetch('/admin/api/admin/auth', { method: 'DELETE' }).catch(() => undefined);
     router.replace('/login');
   };
 
@@ -127,7 +131,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       <Link href="/content/home" className={linkCls(pathname === '/content/home')} style={{ display: 'block' }}>
         Home page
       </Link>
-      {SECTIONS.map((s) => (
+      {categories.map((s) => (
         <Link
           key={s.slug}
           href={`/content/${s.slug}`}
@@ -175,7 +179,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <SiteLogo size="sm" href="/" />
+            <SiteLogo size="sm" href="/admin" />
             <Chip tone="red">ADMIN</Chip>
           </div>
 
@@ -219,8 +223,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                     <Link href="/content/home" className={linkCls(pathname === '/content/home')} style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
                       <HomeSvg size={16} /> Home page
                     </Link>
-                    {SECTIONS.map((s) => {
-                      const Icon = SECTION_ICONS[s.slug];
+                    {categories.map((s) => {
+                      const Icon = SECTION_ICONS[s.slug as SectionSlug] ?? FrameSvg;
                       return (
                         <Link
                           key={s.slug}

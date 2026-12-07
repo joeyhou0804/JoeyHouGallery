@@ -4,13 +4,15 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Alert, Btn, C, Card, Chip, HomeSvg, PageHeader, Panel, PencilSvg } from '@joey/ui';
 import { SECTIONS } from '@joey/content';
-import type { SectionContent } from '@joey/content';
+import { NewCategory } from './_new-category';
+import type { SectionContent, SectionMeta } from '@joey/content';
 import { apiFetch, CenteredLoader } from './_components';
 import AdminShell from './_shell';
 import { SectionIconChip } from './_shell';
 
 type AllContentResponse = {
   hasDb: boolean;
+  categories?: SectionMeta[];
   content: Record<string, unknown>;
   meta: Record<string, string>;
 };
@@ -121,6 +123,7 @@ function DashboardInner() {
               </Alert>
             </div>
           )}
+          <NewCategory />
           <div className="adm-dash-grid">
             <DashCard
               icon={
@@ -148,7 +151,7 @@ function DashboardInner() {
               updated={formatUpdated(state.data.meta['home'])}
               onEdit={() => router.push('/content/home')}
             />
-            {SECTIONS.map((s) => {
+            {(state.data.categories ?? SECTIONS).map((s) => {
               const sec = state.data.content[s.slug] as SectionContent | undefined;
               const counts = countSectionMedia(sec);
               return (
