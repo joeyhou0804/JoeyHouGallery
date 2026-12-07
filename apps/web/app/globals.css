@@ -16,7 +16,9 @@ html,
 body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  /* Clip decorative overflow without creating a scroll container that traps
+     the sticky navigation inside the body. */
+  overflow-x: clip;
 }
 
 body {
