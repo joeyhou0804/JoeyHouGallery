@@ -1,10 +1,18 @@
-import Providers from './providers';
+import type { Metadata, Viewport } from 'next';
+import { SEED_CONTENT } from '@joey/content';
+import { getSiteContent } from '@joey/content/server';
+import { SiteChrome } from '@/components/chrome';
+import { journalChineseBody, journalChineseDisplay, marioLatin, sofiaPro } from './fonts';
+import '@joey/ui/styles.css';
 import './globals.css';
 
-export const metadata = {
-  title: "Joey Hou's Gallery",
-  description: 'Welcome to my gallery! 欢迎来到小猴同学作品集！',
-  keywords: 'Joey Hou, gallery, portfolio, art, design, photography, projects, 小猴同学, 作品集',
+const meta = SEED_CONTENT.chrome.metadata;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(meta.url),
+  title: meta.title,
+  description: meta.description,
+  keywords: meta.keywords,
   authors: [{ name: 'Joey Hou' }],
   creator: 'Joey Hou',
   publisher: 'Joey Hou',
@@ -23,25 +31,18 @@ export const metadata = {
     type: 'website',
     locale: 'en_US',
     alternateLocale: 'zh_CN',
-    url: 'https://www.joeyhou.gallery',
-    siteName: "Joey Hou's Gallery",
-    title: "Joey Hou's Gallery",
-    description: 'Welcome to my gallery! 欢迎来到小猴同学作品集！',
-    images: [
-      {
-        url: '/favicon.png',
-        width: 1200,
-        height: 630,
-        alt: "Joey Hou's Gallery",
-      },
-    ],
+    url: meta.url,
+    siteName: meta.siteName,
+    title: meta.title,
+    description: meta.description,
+    images: [{ url: '/favicon.png', width: 1200, height: 630, alt: meta.siteName }],
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@joeyhou',
-    creator: '@joeyhou',
-    title: "Joey Hou's Gallery",
-    description: 'Welcome to my gallery! 欢迎来到小猴同学作品集！',
+    site: meta.twitterHandle,
+    creator: meta.twitterHandle,
+    title: meta.title,
+    description: meta.description,
     images: ['/favicon.png'],
   },
   icons: {
@@ -56,19 +57,24 @@ export const metadata = {
   manifest: '/manifest.json',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const viewport: Viewport = {
+  themeColor: '#2B91E1',
+};
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const content = await getSiteContent();
   return (
-    <html lang="en">
-      <head>
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-      </head>
+    <html
+      lang="en"
+      className={`${sofiaPro.variable} ${marioLatin.variable} ${journalChineseDisplay.variable} ${journalChineseBody.variable}`}
+      style={{
+        ['--jg-font-body' as never]: 'var(--jg-font-sofia), var(--jg-font-zh-body)',
+        /* Keep Latin lettering; use the Journal's display face for Chinese glyphs. */
+        ['--jg-font-display' as never]: 'var(--jg-font-mario), var(--jg-font-zh-display)',
+      }}
+    >
       <body>
-        <Providers>
-          {children}
-        </Providers>
+        <SiteChrome chrome={content.chrome}>{children}</SiteChrome>
       </body>
     </html>
   );

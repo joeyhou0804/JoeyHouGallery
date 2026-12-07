@@ -1,0 +1,46 @@
+/* Public gallery actions: bright yellow at rest, red with reversed ink on interaction. */
+.gallery-section-page .jg-gallery-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffdb16;
+  color: var(--jg-brown);
+  border: 2px solid var(--jg-brown);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--jg-brown);
+  text-decoration: none;
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    box-shadow 0.18s;
+}
+.gallery-section-page .jg-editorial-video-copy .jg-gallery-action {
+  padding: 10px 18px;
+  margin-top: 12px;
+}
+.gallery-section-page
+  .jg-gallery-action:not(:disabled):is(:hover, :focus-visible) {
+  color: #fff;
+  background: var(--jg-red);
+  transform: none;
+}
+.gallery-section-page .jg-gallery-action .jg-btn-arrow {
+  flex-shrink: 0;
+}
+.gallery-section-page
+  .jg-gallery-action:is(:hover, :focus-visible)
+  .jg-btn-arrow {
+  width: var(--aw, 28px);
+  opacity: 1;
+}
+.gallery-section-page .jg-gallery-action:active {
+  box-shadow: 0 1px 0 var(--jg-brown);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-section-page .jg-gallery-action,
+  .gallery-section-page .jg-gallery-action svg,
+  .gallery-section-page .jg-gallery-action .jg-btn-arrow {
+    transition: none;
+  }
+}

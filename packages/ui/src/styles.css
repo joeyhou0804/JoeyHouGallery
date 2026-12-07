@@ -1,0 +1,1065 @@
+@import './gallery-actions.css';
+@import './document-reader.css';
+@import './editorial-gallery.css';
+
+/* ============================================================
+   Joey Hou Gallery design system — "chunky sticker / Nintendo
+   editorial". 3px brown borders, hard offset shadows, rotated
+   display type, tone-on-tone doodle patterns, springy
+   transform/opacity-only animations.
+   Prefixes: jg- (site) / adm- (admin). Apps import this once:
+   import '@joey/ui/styles.css'
+   ============================================================ */
+
+:root {
+  --jg-red: #E42926;
+  --jg-yellow: #FBCF08;
+  --jg-blue: #0B9BD7;
+  --jg-green: #45AF49;
+  --jg-page-blue: #2B91E1;
+  --jg-gold: #DFBF23;
+  --jg-brown: #432F2F;
+  --jg-paper: #FFFFFF;
+  --jg-offwhite: #F7F4EE;
+  --jg-gray: #6B5B57;
+  /* Apps override these with their own webfonts (next/font etc.) */
+  --jg-font-display: 'Sofia Pro', 'Avenir Next', 'Trebuchet MS', system-ui, sans-serif;
+  --jg-font-body: 'Sofia Pro', 'Avenir Next', 'Trebuchet MS', system-ui, sans-serif;
+  --jg-char-shadow: drop-shadow(0 14px 24px rgba(43, 24, 24, 0.26));
+}
+
+/* ---- keyframes ---- */
+@keyframes jg-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes jg-rise {
+  from { opacity: 0; transform: translateY(42px) rotate(var(--r, 0deg)); }
+  to { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); }
+}
+@keyframes jg-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+@keyframes jg-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  75% { transform: rotate(12deg); }
+}
+@keyframes jg-pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes jg-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Draw-in loader: outline draws itself in (dashoffset 1 → 0), holds,
+   then undraws (0 → -1, the stroke chases itself off). Relies on
+   pathLength="1" so one dash pattern fits any path. */
+@keyframes jg-draw {
+  0% { stroke-dashoffset: 1; }
+  42% { stroke-dashoffset: 0; }
+  58% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1; }
+}
+/* Image placeholder light sweep */
+@keyframes jg-img-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+/* Springy dialog entrance (bounce + slight rotational settle) */
+@keyframes jg-dialog-pop {
+  0% { transform: scale(0.6) rotate(-3deg); opacity: 0; }
+  55% { transform: scale(1.06) rotate(1.4deg); opacity: 1; }
+  78% { transform: scale(0.98) rotate(-0.6deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes jg-loading-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+@keyframes jg-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes jg-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   SITE (jg-)
+   ============================================================ */
+
+/* ---- draw-in loader ---- */
+.jg-draw-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: jg-draw 2.2s ease-in-out infinite;
+}
+.jg-loading-dot {
+  display: inline-block;
+  animation: jg-loading-dot 1s ease-in-out infinite;
+}
+
+/* ---- content image placeholders ---- */
+.jg-img-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.7) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: jg-img-shimmer 1.6s ease-in-out infinite;
+}
+
+/* ---- hero staggered headline line ---- */
+.jg-hero-line {
+  display: inline-block;
+  transform: rotate(var(--r, 0deg));
+  animation: jg-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---- gentle float for character art / accents ---- */
+.jg-float {
+  animation: jg-float 5s ease-in-out infinite;
+}
+
+/* ---- logo mark wiggle ---- */
+.jg-logo:hover .jg-logo-mark {
+  animation: jg-wiggle 0.45s ease-in-out;
+}
+
+/* ---- scroll reveal ---- */
+.jg-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.jg-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- marquee ---- */
+.jg-marquee-track {
+  animation: jg-marquee 26s linear infinite;
+}
+
+/* ---- content swap pop ---- */
+.jg-pop-in {
+  animation: jg-pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- chunky pressable button ----
+   No lift on hover — the arrow slides in and the color deepens.
+   Press down on :active. */
+.jg-btn {
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.12s ease-out, color 0.12s ease-out, filter 0.12s ease-out;
+}
+.jg-btn:hover {
+  filter: brightness(0.93);
+}
+.jg-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--jg-brown) !important;
+}
+/* White buttons flush red with white text on hover (Nintendo nav style) */
+.jg-btn-white:hover {
+  background: var(--jg-red) !important;
+  color: #ffffff !important;
+}
+/* Slide-in arrow inside chunky buttons: hidden at rest, expands on
+   hover of the nearest .jg-group ancestor. --aw (set inline) = arrow
+   size + 10px so the label never crowds the arrow. */
+.jg-btn-arrow {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: width 0.2s ease-out, opacity 0.2s ease-out;
+}
+.jg-btn-arrow > svg {
+  flex-shrink: 0;
+}
+.jg-group:hover .jg-btn-arrow {
+  width: var(--aw, 25px);
+  opacity: 1;
+}
+
+/* ---- round chunky icon button ---- */
+.jg-icon-btn {
+  flex: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--jg-brown);
+  border: 2.5px solid var(--jg-brown);
+  box-shadow: 0 3px 0 var(--jg-brown);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.12s ease-out, color 0.12s ease-out;
+}
+.jg-icon-btn:hover {
+  background: var(--jg-red);
+  color: #ffffff;
+}
+.jg-icon-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--jg-brown);
+}
+
+/* ---- cards: tilt at rest, straighten + lift on (real-pointer) hover ---- */
+.jg-card {
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease-out;
+}
+/* Only real (fine-pointer) hover lifts the card: on touchscreens the tap
+   triggers a sticky :hover whose transform yanks the card out from under
+   the finger, which makes mobile browsers abandon the swipe gesture. */
+@media (hover: hover) and (pointer: fine) {
+  .jg-card:hover {
+    transform: rotate(0deg) translateY(-6px);
+    box-shadow: 0 18px 36px rgba(67, 47, 47, 0.18);
+  }
+}
+.jg-card-img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .jg-card:hover .jg-card-img {
+    transform: scale(1.05);
+  }
+}
+
+/* ---- strip cells (ScrollStrip children wrapper) ---- */
+.jg-strip-cell {
+  flex-shrink: 0;
+}
+
+/* ---- horizontal scroll rows: hide the native scrollbar ---- */
+.jg-scroll-row {
+  scrollbar-width: none;
+}
+.jg-scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- drum carousel ---- */
+.jg-drum-card {
+  will-change: transform, opacity;
+}
+.jg-drum-inner {
+  transition: box-shadow 0.3s ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .jg-drum-card:hover .jg-drum-inner {
+    box-shadow: 0 22px 40px rgba(67, 47, 47, 0.22) !important;
+  }
+}
+
+/* ---- per-letter entrance (echo bands, block words, rail backdrops) ---- */
+@keyframes jg-letter-pop {
+  from { opacity: 0; transform: translateY(0.35em) scale(0.85) rotate(-2deg); }
+  to { opacity: 1; transform: none; }
+}
+.jg-letter {
+  display: inline-block;
+  opacity: 0;
+}
+.jg-letters-in .jg-letter {
+  animation: jg-letter-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* SVG block letters (BlockWord) render immediately, no entrance animation. */
+
+/* ---- echo text band (ghost/outline phrase across section boundaries) ---- */
+.jg-echo-band {
+  position: relative;
+  left: 50%;
+  width: 104vw;
+  margin-left: -52vw;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--jg-font-display), var(--jg-font-body), sans-serif;
+  font-weight: 800;
+  font-size: clamp(4rem, 14vw, 11rem);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+.jg-echo-track {
+  display: flex;
+  width: max-content;
+  align-items: baseline;
+}
+.jg-echo-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  padding-right: 0.35em;
+}
+.jg-echo-ghost {
+  paint-order: stroke fill;
+}
+.jg-echo-stack {
+  position: relative;
+  display: inline-block;
+}
+.jg-echo-copy {
+  position: absolute;
+  inset: 0;
+}
+.jg-echo-front {
+  position: relative;
+}
+
+/* ---- zigzag divider (adaptive CSS teeth) ---- */
+.jg-zigzag {
+  --jg-zz-w: clamp(14px, 2.2vw, 26px);
+  display: block;
+  width: 100%;
+  height: calc(var(--jg-zz-w) * 0.55);
+  position: relative;
+  z-index: 2;
+  background:
+    linear-gradient(135deg, var(--jg-zz-fill) 25%, transparent 25%) left top / var(--jg-zz-w) var(--jg-zz-w) repeat-x,
+    linear-gradient(225deg, var(--jg-zz-fill) 25%, transparent 25%) left top / var(--jg-zz-w) var(--jg-zz-w) repeat-x;
+}
+
+/* ---- block word backdrop (enormous solid word + overlay slot) ---- */
+.jg-blockword-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(48px, 9vw, 120px) clamp(16px, 4vw, 48px);
+}
+.jg-blockword-parallax {
+  will-change: transform;
+}
+.jg-blockword {
+  margin: 0;
+  font-family: var(--jg-font-display), var(--jg-font-body), sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.85;
+  font-size: clamp(6rem, 24vw, 22rem);
+  user-select: none;
+  white-space: nowrap;
+}
+.jg-blockword-overlay {
+  position: absolute;
+  left: clamp(16px, 4vw, 48px);
+  bottom: clamp(16px, 3vw, 36px);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ---- parallax wrapper ---- */
+.jg-parallax {
+  will-change: transform;
+}
+
+/* ---- visually hidden (accessible text behind decorative split letters) ---- */
+.jg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- stagger grid (children pop in one-by-one) ---- */
+.jg-stagger-item {
+  opacity: 0;
+}
+.jg-stagger-in .jg-stagger-item {
+  animation: jg-pop-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* ---- rail section ---- */
+.jg-rail {
+  position: relative;
+  padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 48px);
+}
+.jg-rail-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.jg-rail-body {
+  position: relative;
+  z-index: 2;
+}
+.jg-rail-word {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+.jg-rail-word > span {
+  font-family: var(--jg-font-display), var(--jg-font-body), sans-serif;
+  font-weight: 800;
+  font-size: clamp(5rem, 18vw, 16rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.jg-rail-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+.jg-rail-overlap {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* ---- chunky frame (ContentImage frame option) ---- */
+.jg-frame {
+  border: 3px solid var(--jg-brown);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--jg-brown);
+}
+
+/* ---- counter chip (lightbox, carousels) ---- */
+.jg-counter {
+  font-family: var(--jg-font-display), var(--jg-font-body), sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--jg-brown);
+  background: var(--jg-yellow);
+  border: 2.5px solid var(--jg-brown);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+/* ---- round prev/next nav buttons (lightbox) ---- */
+.jg-lb-nav {
+  flex: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--jg-brown);
+  border: 2.5px solid var(--jg-brown);
+  box-shadow: 0 3px 0 var(--jg-brown);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.12s ease-out, color 0.12s ease-out;
+}
+.jg-lb-nav:not(:disabled):hover {
+  background: var(--jg-red);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--jg-brown);
+}
+.jg-lb-nav:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--jg-brown);
+}
+.jg-lb-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---- dialogs (lightbox + admin Modal): backdrop + springy pop ---- */
+.jg-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(43, 28, 28, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: jg-fade-in 0.2s ease-out both;
+}
+.jg-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  border: 3px solid var(--jg-brown);
+  border-radius: 22px;
+  box-shadow: 0 10px 0 var(--jg-brown), 0 30px 60px rgba(30, 16, 16, 0.35);
+  padding: 16px;
+  animation: jg-dialog-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.jg-dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--jg-brown);
+  border: 2.5px solid var(--jg-brown);
+  box-shadow: 0 2px 0 var(--jg-brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: background-color 0.12s ease-out, color 0.12s ease-out;
+}
+.jg-dialog-close:hover {
+  background: var(--jg-red);
+  color: #ffffff;
+}
+
+/* ---- site nav: transparent over hero, frosted glass on scroll ---- */
+.jg-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  background: rgba(255, 255, 255, 0);
+  border-bottom: 1px solid rgba(67, 47, 47, 0);
+  transition: background-color 0.25s ease-out, border-color 0.25s ease-out, box-shadow 0.25s ease-out, backdrop-filter 0.25s ease-out;
+}
+.jg-nav-scrolled {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  border-bottom: 1px solid rgba(67, 47, 47, 0.08);
+  box-shadow: 0 4px 24px rgba(43, 24, 24, 0.08);
+}
+.jg-nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.jg-nav-mobile {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+.jg-nav-link {
+  border-radius: 999px;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-family: var(--jg-font-display), var(--jg-font-body), sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--jg-brown);
+  background: transparent;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+.jg-nav-link:hover {
+  background: var(--jg-red);
+  color: #ffffff;
+}
+.jg-nav-link-active,
+.jg-nav-link-active:hover {
+  background: var(--jg-red);
+  color: #ffffff;
+}
+.jg-nav-lang {
+  margin-left: 12px;
+  border-radius: 999px;
+  padding: 6px 15px;
+  font-family: var(--jg-font-display), var(--jg-font-body), sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--jg-brown);
+  background: transparent;
+  border: 2px solid var(--jg-brown);
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.jg-nav-lang:hover {
+  background: var(--jg-red);
+  color: #ffffff;
+  border-color: var(--jg-red);
+}
+.jg-nav-mobile .jg-nav-lang {
+  margin-left: 0;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+.jg-nav-burger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--jg-brown);
+  border: 2px solid var(--jg-brown);
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.jg-nav-burger-open {
+  background: var(--jg-red);
+  border-color: var(--jg-red);
+  color: #ffffff;
+}
+.jg-nav-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #efe9de;
+  box-shadow: 0 16px 32px rgba(43, 24, 24, 0.10);
+  transition: opacity 0.25s ease-out, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jg-nav-panel-closed {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+.jg-nav-panel-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  text-decoration: none;
+  font-family: var(--jg-font-display), var(--jg-font-body), sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+}
+@media (max-width: 767px) {
+  .jg-nav-desktop { display: none; }
+  .jg-nav-mobile { display: flex; }
+}
+@media (min-width: 768px) {
+  .jg-nav-panel { display: none; }
+}
+
+/* ---- footer: Studio's brand/credits layout and irregular burst boundary ---- */
+.jg-footer {
+  position: relative;
+  z-index: 3;
+  background: var(--jg-footer-color, #432f2f);
+  color: white;
+}
+.jg-footer-edge {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% - 1px);
+  display: block;
+  width: 100%;
+  height: clamp(30px, 5vw, 64px);
+  fill: var(--jg-footer-color, #432f2f);
+  pointer-events: none;
+}
+.jg-footer-inner {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 32px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.jg-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+}
+.jg-footer-social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.jg-footer-social-links .jg-icon-btn {
+  width: 36px;
+  height: 36px;
+  color: white;
+  border-color: #ffffff66;
+  background: transparent;
+}
+.jg-footer-social-links .jg-icon-btn:hover {
+  color: var(--jg-footer-color, #432f2f);
+  background: white;
+  border-color: white;
+}
+.jg-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.jg-footer-credits {
+  flex-shrink: 0;
+  font-family: var(--jg-font-body), sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #ffffffb8;
+}
+.jg-footer-copyright {
+  margin-top: 4px;
+}
+@media (max-width: 600px) {
+  .jg-footer-inner {
+    flex-direction: column;
+    gap: 25px;
+    padding: 30px 24px 32px;
+  }
+  .jg-footer-brand { align-items: center; }
+  .jg-footer-nav { justify-content: center; }
+  .jg-footer-credits {
+    flex-shrink: 1;
+    text-align: center;
+    font-size: 11px;
+  }
+}
+
+.jg-footer-link {
+  font-family: var(--jg-font-display), var(--jg-font-body), sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.66);
+  text-decoration: none;
+  transition: color 0.15s ease-out;
+}
+.jg-footer-link:hover {
+  color: #ffffff;
+}
+
+/* ============================================================
+   ADMIN (adm-)
+   ============================================================ */
+
+/* ---- form controls ---- */
+.adm-input,
+.adm-select,
+.adm-textarea {
+  width: 100%;
+  background: #ffffff;
+  border: 2.5px solid var(--jg-brown);
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-family: var(--jg-font-body), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jg-brown);
+  transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+.adm-select {
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+}
+.adm-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.adm-input::placeholder,
+.adm-textarea::placeholder {
+  color: var(--jg-gray);
+  opacity: 0.65;
+}
+.adm-input:focus,
+.adm-select:focus,
+.adm-textarea:focus {
+  outline: none;
+  border-color: var(--jg-red);
+  box-shadow: 0 0 0 3px rgba(228, 41, 38, 0.15);
+}
+.adm-input:disabled,
+.adm-select:disabled,
+.adm-textarea:disabled {
+  background: var(--jg-offwhite);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ---- data table (wrap in <TableWrap>, use className="adm-table") ---- */
+.adm-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.adm-table th {
+  font-family: var(--jg-font-display), var(--jg-font-body), sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--jg-gray);
+  text-align: left;
+  white-space: nowrap;
+  padding: 10px 14px;
+  border-bottom: 2.5px solid var(--jg-brown);
+}
+.adm-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #efe9de;
+  font-family: var(--jg-font-body), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jg-brown);
+  vertical-align: middle;
+}
+.adm-table tbody tr {
+  transition: background-color 0.12s ease-out;
+}
+.adm-table tbody tr:hover {
+  background: var(--jg-offwhite);
+}
+.adm-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---- right slide-over drawer ---- */
+.adm-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(43, 28, 28, 0.45);
+  animation: jg-fade-in 0.2s ease-out both;
+}
+.adm-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 2001;
+  height: 100dvh;
+  background: #ffffff;
+  border-left: 3px solid var(--jg-brown);
+  box-shadow: -18px 0 44px rgba(30, 16, 16, 0.28);
+  overflow-y: auto;
+  animation: adm-drawer-in 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes adm-drawer-in {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ---- inline spinner for loading buttons ---- */
+.adm-spin {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 999px;
+  border: 2.5px solid rgba(228, 41, 38, 0.25);
+  border-top-color: var(--jg-red);
+  animation: jg-spin 0.7s linear infinite;
+}
+
+/* ---- danger button: white with red border/text, flushes solid red ---- */
+.adm-btn-danger:not(:disabled):hover {
+  background: var(--jg-red) !important;
+  color: #ffffff !important;
+}
+
+/* ---- hoverable Card lift ---- */
+.adm-card-hover {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .adm-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(67, 47, 47, 0.16);
+  }
+}
+
+/* ---- custom checkbox ---- */
+.adm-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin: 0;
+  border-radius: 7px;
+  border: 2.5px solid var(--jg-brown);
+  background: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease-out;
+}
+.adm-check:hover {
+  box-shadow: 0 0 0 3px rgba(228, 41, 38, 0.12);
+}
+.adm-check:checked {
+  background-color: var(--jg-red);
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l4 4 10-10' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px 14px;
+  transform: scale(1.08);
+}
+.adm-check:focus-visible {
+  outline: none;
+  border-color: var(--jg-red);
+  box-shadow: 0 0 0 3px rgba(228, 41, 38, 0.15);
+}
+.adm-check:disabled {
+  background-color: var(--jg-offwhite);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---- toggle (pill switch) ---- */
+.adm-toggle {
+  display: flex;
+  align-items: center;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  padding: 2px;
+  background: var(--jg-offwhite);
+  border: 2.5px solid var(--jg-brown);
+  cursor: pointer;
+  transition: background-color 0.2s ease-out;
+}
+.adm-toggle-on {
+  background: var(--jg-green);
+}
+.adm-toggle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.adm-toggle-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2.5px solid var(--jg-brown);
+  transform: translateX(0);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.adm-toggle-on .adm-toggle-thumb {
+  transform: translateX(19px);
+}
+
+/* ---- small round icon button ---- */
+.adm-icon-btn {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--jg-brown);
+  border: 2.5px solid var(--jg-brown);
+  box-shadow: 0 3px 0 var(--jg-brown);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.12s ease-out, color 0.12s ease-out;
+}
+.adm-icon-btn:not(:disabled):hover {
+  background: var(--jg-red);
+  color: #ffffff;
+}
+.adm-icon-btn:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--jg-brown);
+}
+.adm-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.adm-icon-btn-danger,
+.adm-icon-btn-danger:not(:disabled):hover {
+  background: var(--jg-red);
+  color: #ffffff;
+}
+.adm-icon-btn-danger:not(:disabled):hover {
+  filter: brightness(0.92);
+}
+
+/* ---- square pagination button ---- */
+.adm-page-btn {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--jg-brown);
+  border: 2.5px solid var(--jg-brown);
+  box-shadow: 0 2px 0 var(--jg-brown);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.12s ease-out, color 0.12s ease-out;
+}
+.adm-page-btn:not(:disabled):hover {
+  background: var(--jg-red);
+  color: #ffffff;
+}
+.adm-page-btn:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--jg-brown);
+}
+.adm-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---- subtle entrance for freshly rendered lists/rows ---- */
+.adm-fade-in {
+  animation: jg-fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ============================================================
+   REDUCED MOTION — honor user preference (global off-switch)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .jg-hero-line, .jg-float, .jg-reveal, .jg-marquee-track,
+  .jg-btn, .jg-card, .jg-card-img, .jg-nav-panel, .jg-pop-in,
+  .jg-draw-path, .jg-img-shimmer, .jg-img-fade,
+  .jg-dialog-backdrop, .jg-dialog, .jg-dialog-close,
+  .jg-icon-btn, .jg-lb-nav, .jg-logo .jg-logo-mark,
+  .jg-loading-dot, .jg-nav-link, .jg-nav-lang, .jg-nav-burger,
+  .jg-footer-link, .jg-drum-inner,
+  .jg-letter, .jg-stagger-item, .jg-parallax, .jg-blockword-parallax,
+  .adm-input, .adm-select, .adm-textarea,
+  .adm-table tbody tr,
+  .adm-drawer-backdrop, .adm-drawer,
+  .adm-spin, .adm-check, .adm-toggle, .adm-toggle-thumb,
+  .adm-icon-btn, .adm-page-btn, .adm-btn-danger, .adm-card-hover,
+  .adm-fade-in {
+    animation: none !important;
+    transition: none !important;
+  }
+  .jg-reveal { opacity: 1 !important; transform: none !important; }
+  /* letters/staggered items rest fully visible when motion is off */
+  .jg-letter, .jg-stagger-item { opacity: 1 !important; transform: none !important; }
+  /* loader paths rest fully drawn when motion is off */
+  .jg-draw-path { stroke-dashoffset: 0 !important; }
+  .adm-fade-in { opacity: 1 !important; }
+}
+
+/* Development-only prototype review controls. */
+
+        .jg-prototype-switcher { position:fixed; z-index:10000; bottom:18px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:15px; padding:11px 14px; width:max-content; max-width:calc(100vw - 24px); border:1px solid #ffffff55; border-radius:18px; background:#302727; color:white; box-shadow:0 8px 30px #0004; font-family:system-ui,sans-serif; }
+        .jg-prototype-switcher > div { text-align:center; min-width:220px; }
+        .jg-prototype-switcher button { width:36px; height:36px; flex-shrink:0; border:1px solid #ffffff55; border-radius:50%; color:white; background:transparent; cursor:pointer; font-size:20px; }
+        .jg-prototype-switcher button:hover { background:#ffffff22; }
+        .jg-prototype-switcher select { display:block; border:0; background:transparent; color:white; font:600 15px system-ui,sans-serif; margin:4px auto; max-width:100%; cursor:pointer; }
+        .jg-prototype-switcher option { background:#302727; color:white; }
+        .jg-prototype-tag { font-size:8px; letter-spacing:1.8px; color:#d7c7c4; display:block; }
+        .jg-prototype-description { display:block; font-size:10px; color:#e7dcd9; }
+        @media(max-width:480px) { .jg-prototype-switcher { gap:8px; padding:10px; bottom:10px; } .jg-prototype-switcher > div { min-width:0; } .jg-prototype-description { max-width:220px; } }

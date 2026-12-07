@@ -1,0 +1,275 @@
+.jg-document-reader {
+  --paper-width: min(34vw, 400px);
+  position: relative;
+  margin: 12px auto 0;
+  color: var(--editorial-ink, #185a91);
+  font-family: var(--jg-editorial-font, sans-serif);
+}
+.jg-document-reader button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.jg-paper-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: calc(var(--paper-width) * 1.414 + 40px);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.jg-paper-stage.is-dragging {
+  cursor: grabbing;
+}
+.jg-paper-card {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: var(--paper-width);
+  aspect-ratio: 0.707;
+  display: block;
+  padding: 6px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 5px 7px 0 currentColor;
+  transform-origin: center bottom;
+  transition:
+    transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.28s;
+  touch-action: pan-y pinch-zoom;
+}
+.jg-paper-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+.jg-paper-card[data-offset="0"] {
+  z-index: 5;
+  transform: translateX(calc(-50% + var(--drag-x, 0px)));
+}
+.jg-paper-card[data-offset="1"] {
+  z-index: 3;
+  transform: translateX(calc(-50% + var(--paper-width) * 0.82)) scale(0.5);
+}
+.jg-paper-card[data-offset="2"] {
+  z-index: 2;
+  transform: translateX(calc(-50% + var(--paper-width) * 1.28)) scale(0.44);
+}
+.jg-paper-card[data-offset="-1"] {
+  z-index: 3;
+  transform: translateX(calc(-50% - var(--paper-width) * 0.82)) scale(0.5);
+}
+.jg-paper-card[data-offset="-2"] {
+  z-index: 2;
+  transform: translateX(calc(-50% - var(--paper-width) * 1.28)) scale(0.44);
+}
+.jg-paper-card[data-offset="3"],
+.jg-paper-card[data-offset="-3"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) scale(0.4);
+}
+.jg-paper-stage.is-dragging .jg-paper-card[data-active="true"] {
+  transition: none;
+}
+.jg-paper-enlarge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid currentColor;
+}
+.jg-paper-card:not([data-active="true"]) .jg-paper-enlarge {
+  display: none;
+}
+.jg-paper-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 18px 0 4px;
+}
+.jg-paper-arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: #fff;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 3px 0 currentColor;
+  transition: transform 0.18s;
+}
+.jg-paper-arrow:not(:disabled):hover {
+  transform: translateY(-3px);
+}
+.jg-paper-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+  box-shadow: none;
+}
+.jg-paper-back {
+  display: flex;
+  transform: rotate(180deg);
+}
+.jg-paper-position {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.jg-paper-position strong {
+  font-size: 24px;
+  font-weight: 600;
+}
+.jg-paper-position > span {
+  font-size: 14px;
+}
+.jg-paper-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+.jg-paper-dots button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+}
+.jg-paper-dots span {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  opacity: 0.35;
+  border-radius: 50%;
+  transition: width 0.2s;
+}
+.jg-paper-dots [aria-current] span {
+  opacity: 1;
+  width: 22px;
+  border-radius: 8px;
+}
+.jg-paper-hint {
+  text-align: center;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+.jg-paper-mobile-hint {
+  display: none;
+}
+.jg-document-reader :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+@media (max-width: 899px) {
+  .jg-document-reader {
+    --paper-width: min(70vw, 360px);
+    margin-top: 32px;
+  }
+  .jg-paper-stage {
+    width: min(100%, 410px);
+    margin-inline: auto;
+    height: calc(var(--paper-width) * 1.414 + 46px);
+  }
+  .jg-paper-card {
+    left: 50%;
+    bottom: 12px;
+    border: 6px solid #fff;
+    padding: 0;
+    border-radius: 2px;
+    box-shadow: 6px 8px 0 var(--editorial-ink, #185a91);
+    transform-origin: 50% 75%;
+  }
+  .jg-paper-card[data-depth] {
+    left: 50%;
+  }
+  .jg-paper-card[data-depth="0"] {
+    z-index: 4;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(calc(-50% + var(--drag-x, 0px))) rotate(-4deg);
+  }
+  .jg-paper-card[data-depth="1"] {
+    z-index: 3;
+    opacity: 1;
+    visibility: visible;
+    transform: translate(calc(-50% + 12px), -15px) rotate(5deg);
+  }
+  .jg-paper-card[data-depth="2"] {
+    z-index: 2;
+    opacity: 1;
+    visibility: visible;
+    transform: translate(calc(-50% - 8px), -28px) rotate(-8deg);
+  }
+  .jg-paper-card[data-depth="3"] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) scale(0.9);
+  }
+  .jg-paper-card:not([data-active="true"]) {
+    pointer-events: none;
+  }
+  .jg-paper-stage.is-turning .jg-paper-card[data-active="true"] {
+    transform: translate(calc(-50% + var(--exit-direction) * 85%), 8%)
+      rotate(calc(var(--exit-direction) * 18deg));
+    opacity: 0;
+    transition-duration: 0.24s;
+    pointer-events: none;
+  }
+  /* Reverse gestures bring the removed page back from the left, on top. */
+  .jg-paper-stage.is-returning .jg-paper-card[data-active="true"] {
+    transform: translateX(-50%) rotate(-4deg);
+  }
+  .jg-paper-card[data-returning] {
+    z-index: 6;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
+    transform: translate(calc(-50% - var(--paper-width) * 1.2), 8%)
+      rotate(-20deg);
+    transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .jg-paper-card[data-returning="drag"] {
+    transform: translate(
+        calc(-50% - var(--paper-width) * 1.2 + var(--drag-x)),
+        8%
+      )
+      rotate(var(--return-tilt));
+    transition: none;
+  }
+  .jg-paper-card[data-returning="entering"] {
+    transform: translateX(-50%) rotate(-4deg);
+  }
+  .jg-paper-mobile-hint {
+    display: inline;
+  }
+  .jg-paper-desktop-hint {
+    display: none;
+  }
+  .jg-paper-controls {
+    margin-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jg-paper-card,
+  .jg-paper-arrow,
+  .jg-paper-dots span {
+    transition: none;
+  }
+}

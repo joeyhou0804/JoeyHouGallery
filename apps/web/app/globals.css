@@ -1,70 +1,87 @@
-@font-face {
-  font-family: 'Mario';
-  src: url('/MarioFontv3Remakefull.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+/* Joey Hou Gallery — global reset & base styles.
+   The design system itself lives in @joey/ui/styles.css (jg-* classes);
+   this file is only the app-level shell. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@font-face {
-  font-family: 'MarioChinese';
-  src: url('/Mario_chinese.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+20000-2A6DF, U+2A700-2B73F, U+2B740-2B81F, U+2B820-2CEAF, U+F900-FAFF, U+2F800-2FA1F;
+html {
+  scroll-behavior: smooth;
 }
 
-@font-face {
-  font-family: 'MarioChinese';
-  src: url('/MarioFontv3Remakefull.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Sofia Pro';
-  src: url('/fonts/Sofia Pro Regular Az.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sofia Pro';
-  src: url('/fonts/Sofia Pro Medium Az.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sofia Pro';
-  src: url('/fonts/Sofia Pro Bold Az.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sofia Pro';
-  src: url('/fonts/Sofia Pro Black Az.otf') format('opentype');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-.mario-font {
-  font-family: 'Mario', sans-serif !important;
-}
-
-.mario-font-chinese {
-  font-family: 'MarioChinese', 'Mario', sans-serif !important;
-}
-
-/* Prevent horizontal scroll */
-html, body {
+html,
+body {
+  margin: 0;
+  padding: 0;
   overflow-x: hidden;
+}
+
+body {
+  background: #ffffff;
+  color: var(--jg-brown, #432f2f);
+  font-family: var(--jg-font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--jg-yellow, #fbcf08);
+  color: var(--jg-brown, #432f2f);
+}
+
+:focus-visible {
+  outline: 3px solid var(--jg-blue, #0b9bd7);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Anchor target below the sticky nav */
+#sections {
+  scroll-margin-top: 76px;
+}
+
+/* Borderless button wrapper used for lightbox-opening images */
+.jg-img-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: inherit;
+  cursor: zoom-in;
+}
+
+/* Responsive character art: CharacterFloat sizes in px; clamp via CSS */
+.jg-hero-char img {
+  width: clamp(88px, 12vw, 170px) !important;
+  height: auto !important;
+}
+.jg-pagehero-char img {
+  width: clamp(120px, 22vw, 240px) !important;
+  height: auto !important;
+}
+
+/* Hide secondary decorations on small screens */
+@media (max-width: 767px) {
+  .jg-hide-sm {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

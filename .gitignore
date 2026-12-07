@@ -25,3 +25,9 @@ coverage/
 .DS_Store
 
 .vercel
+
+# Local content-store overrides written by the admin app when no POSTGRES_URL is set
+.content-overrides.json
+
+# Incremental compiler output
+*.tsbuildinfo

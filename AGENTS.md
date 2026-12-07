@@ -1,23 +1,23 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-- `src/`: Application code (modules, components, pages). Prefer feature‑first folders.
-- `assets/`: Static files (images, fonts). Keep originals in `assets/raw/`, optimized in `assets/optimized/`.
-- `public/`: Public files served as‑is (favicons, robots.txt).
-- `tests/`: Unit/integration tests mirroring `src/` structure.
-- `scripts/`: Developer utilities (build, release, maintenance).
-- `config/`: Tooling configs (lint, format, test). Check in minimal, documented defaults.
+- `apps/web/`: Public gallery site (Next.js 14 App Router, port 3003). Pages in `app/`, shared client components in `src/components/`, homepage in `src/home/`, i18n context in `src/i18n.tsx`. Static assets in `public/` (fonts, character art in `public/titles/`).
+- `apps/admin/`: Content admin (Next.js 14, port 3000). Authenticated pages under `app/(dashboard)/`, shared editor widgets in `app/(dashboard)/_components.tsx`, auth in `lib/auth.ts`, API routes in `app/api/admin/`.
+- `packages/ui/`: `@joey/ui` design system (tokens, SVG icons, components, admin kit, `src/styles.css`). Shared visual/interaction components belong here, not in apps.
+- `packages/content/`: `@joey/content` content model + `SEED_CONTENT` + `SECTIONS` registry (`src/`), Postgres persistence (`src/server.ts`, subpath `@joey/content/server`), seed script (`scripts/seed.ts`).
+- `packages/config/`, `packages/tsconfig/`: Shared lint/format/TS configs.
 
 If you add or reorganize directories, update this document accordingly.
 
 ## Build, Test, and Development Commands
-- `npm run dev`: Start local dev server with hot reload.
-- `npm run build`: Production build to `dist/` with minification.
-- `npm test`: Run unit tests once; CI uses the same entry.
-- `npm run test:watch`: Watch mode for rapid feedback.
-- `npm run lint` / `npm run format`: Lint and format the codebase.
+- `pnpm dev`: Start all apps in dev mode (parallel, via Turbo).
+- `pnpm build`: Production build of all apps and packages.
+- `pnpm test`: Run unit tests once; CI uses the same entry.
+- `pnpm lint` / `pnpm format`: Lint and format the codebase.
+- `pnpm --filter web dev` / `pnpm --filter admin dev`: Run a single app (web: 3003, admin: 3000).
+- `pnpm --filter @joey/content seed`: Seed Postgres content from `SEED_CONTENT`.
 
-Examples assume a Node toolchain. If adding another stack, expose equivalent `make` or `scripts/*` wrappers and document them here.
+Examples assume a Node toolchain (Node 20 via `.nvmrc`, PNPM 8). If adding another stack, expose equivalent `make` or `scripts/*` wrappers and document them here.
 
 ## Coding Style & Naming Conventions
 - Indentation: 2 spaces; UTF‑8; LF line endings.

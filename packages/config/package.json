@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./eslint/base": "./eslint/base.js",
-    "./eslint/next": "./eslint/next.js",
+    "./eslint/base": "./eslint/base.cjs",
+    "./eslint/next": "./eslint/next.cjs",
     "./prettier": "./prettier/base.cjs"
   }
 }
