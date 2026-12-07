@@ -43,6 +43,9 @@ export function useCenteredReveal(mediaQuery = "(max-width: 760px)") {
     const media = window.matchMedia(mediaQuery);
     let frame = 0;
     let disposed = false;
+    let current = -2;
+    let touching = false;
+    let scrollTimer: number | undefined;
     const cards = Array.from(
       root.querySelectorAll<HTMLElement>("[data-scroll-card]"),
     );
@@ -54,6 +57,8 @@ export function useCenteredReveal(mediaQuery = "(max-width: 760px)") {
     );
 
     function expand(index: number) {
+      if (index === current) return;
+      current = index;
       cards.forEach((card, i) => {
         card.dataset.expanded = String(i === index);
         details[i]!.setAttribute("aria-hidden", String(i !== index));
@@ -62,7 +67,7 @@ export function useCenteredReveal(mediaQuery = "(max-width: 760px)") {
 
     function update() {
       frame = 0;
-      if (!media.matches) return;
+      if (!media.matches || touching || scrollTimer !== undefined) return;
       const focused = cards.findIndex((card) => card.matches(":focus-visible"));
       if (focused !== -1) {
         expand(focused);
@@ -87,10 +92,50 @@ export function useCenteredReveal(mediaQuery = "(max-width: 760px)") {
     }
 
     function schedule() {
-      if (!disposed && !frame) frame = requestAnimationFrame(update);
+      if (
+        !disposed &&
+        media.matches &&
+        !touching &&
+        scrollTimer === undefined &&
+        !frame
+      ) {
+        frame = requestAnimationFrame(update);
+      }
+    }
+
+    function cancelPending() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      window.clearTimeout(scrollTimer);
+      scrollTimer = undefined;
+    }
+
+    // Keep card heights steady during both the drag and native momentum scrolling.
+    // Revealing artwork or changing layout mid-gesture can stall mobile rendering.
+    function afterScroll() {
+      cancelPending();
+      if (!media.matches || touching) return;
+      scrollTimer = window.setTimeout(() => {
+        scrollTimer = undefined;
+        schedule();
+      }, 140);
+    }
+
+    function onTouchStart() {
+      if (!media.matches) return;
+      touching = true;
+      cancelPending();
+    }
+
+    function onTouchEnd(event: TouchEvent) {
+      touching = event.touches.length > 0;
+      if (!touching) afterScroll();
     }
 
     function configure() {
+      cancelPending();
+      touching = false;
+      current = -2;
       root!.toggleAttribute("data-scroll-reveal", media.matches);
       if (media.matches) schedule();
       else
@@ -101,11 +146,17 @@ export function useCenteredReveal(mediaQuery = "(max-width: 760px)") {
     }
 
     const observer = new ResizeObserver(schedule);
-    contents.forEach((content) => observer.observe(content));
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.visualViewport?.addEventListener("resize", schedule);
-    window.visualViewport?.addEventListener("scroll", schedule);
+    // Observe the natural composition, not the wrapper whose height is animated.
+    contents.forEach((content) =>
+      observer.observe(content.firstElementChild ?? content),
+    );
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    window.addEventListener("scroll", afterScroll, { passive: true });
+    window.addEventListener("resize", afterScroll);
+    window.visualViewport?.addEventListener("resize", afterScroll);
+    window.visualViewport?.addEventListener("scroll", afterScroll);
     root.addEventListener("focusin", schedule);
     root.addEventListener("focusout", schedule);
     media.addEventListener("change", configure);
@@ -113,12 +164,15 @@ export function useCenteredReveal(mediaQuery = "(max-width: 760px)") {
     configure();
     return () => {
       disposed = true;
-      cancelAnimationFrame(frame);
+      cancelPending();
       observer.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      window.visualViewport?.removeEventListener("resize", schedule);
-      window.visualViewport?.removeEventListener("scroll", schedule);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
+      window.removeEventListener("scroll", afterScroll);
+      window.removeEventListener("resize", afterScroll);
+      window.visualViewport?.removeEventListener("resize", afterScroll);
+      window.visualViewport?.removeEventListener("scroll", afterScroll);
       root.removeEventListener("focusin", schedule);
       root.removeEventListener("focusout", schedule);
       media.removeEventListener("change", configure);

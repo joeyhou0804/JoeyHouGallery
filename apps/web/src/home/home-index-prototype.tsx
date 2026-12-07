@@ -128,7 +128,7 @@ function CollectionLink({
       <FrontendPattern variant="portfolio" color="#fff" opacity={0.22} />
       <div className="gc-compact-heading">
         <h3>{t(section.title)}</h3>
-        <img src={section.character} alt="" loading="lazy" />
+        <img src={section.character} alt="" loading="lazy" decoding="async" />
       </div>
       <div className="gc-collection-details" data-scroll-details>
         <div className="gc-collection-details-inner">
@@ -152,7 +152,13 @@ function CollectionMenu({ content }: { content: SiteContent }) {
             <span className="gc-squiggle" />
           </h3>
           <p>{t(SECTIONS.find((item) => item.slug === 'arts')!.blurb)}</p>
-          <img className="gc-art-mascot" src="/titles/character_art.png" alt="" loading="lazy" />
+          <img
+            className="gc-art-mascot"
+            src="/titles/character_art.png"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="gc-art-spread">
           {arts.slice(0, 3).map((src, index) => (
@@ -167,6 +173,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
                   ][index]
                 }
                 loading="lazy"
+                decoding="async"
               />
               <span>
                 {
@@ -188,7 +195,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
             <h3>{copy('Apps', '程序')}</h3>
           </div>
           <div className="gc-app-stage">
-            <img src="/titles/character_app.png" alt="" loading="lazy" />
+            <img src="/titles/character_app.png" alt="" loading="lazy" decoding="async" />
             <span className="gc-note gc-note-one">{copy('What if…?', '如果……？')}</span>
             <span className="gc-note gc-note-two">{copy('Let’s build it!', '做出来吧！')}</span>
             <StarSvg size={42} color={C.paper} />
@@ -210,6 +217,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
               src={previews(content, 'websites')[0]}
               alt={copy('Consulting company website', '咨询公司网站')}
               loading="lazy"
+              decoding="async"
             />
           </div>
           <img
@@ -217,6 +225,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
             src="/titles/character_website.png"
             alt=""
             loading="lazy"
+            decoding="async"
           />
           <p>{t(SECTIONS.find((item) => item.slug === 'websites')!.blurb)}</p>
         </CollectionLink>
@@ -226,7 +235,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
         <CollectionLink slug="posters" className="gc-large-feature gc-posters gc-pattern">
           <div className="gc-feature-heading">
             <h3>{copy('Posters', '海报')}</h3>
-            <img src="/titles/character_poster.png" alt="" loading="lazy" />
+            <img src="/titles/character_poster.png" alt="" loading="lazy" decoding="async" />
           </div>
           <div className="gc-poster-wall">
             {previews(content, 'posters')
@@ -238,6 +247,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
                     src={src}
                     alt={copy(`Poster preview ${i + 1}`, `海报预览 ${i + 1}`)}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
               ))}
@@ -247,7 +257,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
         <CollectionLink slug="handbooks" className="gc-large-feature gc-handbooks gc-pattern">
           <div className="gc-feature-heading">
             <h3>{copy('Handbooks', '手册')}</h3>
-            <img src="/titles/character_handbook.png" alt="" loading="lazy" />
+            <img src="/titles/character_handbook.png" alt="" loading="lazy" decoding="async" />
           </div>
           <div className="gc-book-shelf">
             {previews(content, 'handbooks')
@@ -258,6 +268,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
                     src={src}
                     alt={copy(`Handbook preview ${i + 1}`, `手册预览 ${i + 1}`)}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
               ))}
@@ -269,7 +280,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
         <div className="gc-video-intro">
           <h3>{copy('Videos', '视频')}</h3>
           <p>{t(SECTIONS.find((item) => item.slug === 'videos')!.blurb)}</p>
-          <img src="/titles/character_video.png" alt="" loading="lazy" />
+          <img src="/titles/character_video.png" alt="" loading="lazy" decoding="async" />
         </div>
         <div className="gc-film-strip">
           {previews(content, 'videos')
@@ -281,6 +292,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
                     src={src}
                     alt={copy(`Video preview ${i + 1}`, `视频预览 ${i + 1}`)}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <span className="gc-film-caption">
@@ -295,7 +307,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
         <div className="gc-report-intro">
           <h3>{copy('Reports', '报告')}</h3>
           <p>{t(SECTIONS.find((item) => item.slug === 'reports')!.blurb)}</p>
-          <img src="/titles/character_report.png" alt="" loading="lazy" />
+          <img src="/titles/character_report.png" alt="" loading="lazy" decoding="async" />
         </div>
         <div className="gc-report-pages">
           {previews(content, 'reports')
@@ -309,6 +321,7 @@ function CollectionMenu({ content }: { content: SiteContent }) {
                   src={src}
                   alt={copy(`Report preview ${i + 1}`, `报告预览 ${i + 1}`)}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             ))}
@@ -479,7 +492,7 @@ export function VariantC({ content }: { content: SiteContent }) {
                       <FrontendPattern variant="portfolio" color="#fff" opacity={0.2} />
                       <div className="gc-compact-heading">
                         <h3>{copy(s.title.en, s.title.zh)}</h3>
-                        <img src={s.character} alt="" loading="lazy" />
+                        <img src={s.character} alt="" loading="lazy" decoding="async" />
                       </div>
                       <div className="gc-collection-details" data-scroll-details>
                         <div className="gc-collection-details-inner">
@@ -489,7 +502,7 @@ export function VariantC({ content }: { content: SiteContent }) {
                               <h3>{copy(s.title.en, s.title.zh)}</h3>
                               <p>{copy(s.blurb.en, s.blurb.zh)}</p>
                             </div>
-                            <img src={s.character} alt="" loading="lazy" />
+                            <img src={s.character} alt="" loading="lazy" decoding="async" />
                           </div>
                         </div>
                       </div>
@@ -510,6 +523,7 @@ export function VariantC({ content }: { content: SiteContent }) {
               src={`/titles/character_${name}.png`}
               alt=""
               loading="lazy"
+              decoding="async"
               style={{ ['--outro-delay' as string]: `${index * -3}s` }}
             />
           ))}
